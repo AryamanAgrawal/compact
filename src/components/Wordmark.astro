@@ -1,0 +1,39 @@
+---
+/**
+ * The reduced mark: suspension cable over the short wordmark.
+ * The brand guide sets a 180px minimum for the full lockup, so nav and footer
+ * use this instead.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 17 } = Astro.props;
+---
+
+<span class="wordmark">
+  <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">
+    <path d="M1 12 Q13 1 25 12" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+    <g stroke="currentColor" stroke-width="1.1">
+      <line x1="4.4" y1="9.4" x2="4.4" y2="15"></line>
+      <line x1="7.8" y1="7.2" x2="7.8" y2="15"></line>
+      <line x1="11.2" y1="5.9" x2="11.2" y2="15"></line>
+      <line x1="14.6" y1="5.9" x2="14.6" y2="15"></line>
+      <line x1="18" y1="7.2" x2="18" y2="15"></line>
+      <line x1="21.4" y1="9.4" x2="21.4" y2="15"></line>
+    </g>
+  </svg>
+  <span class="display" style={`font-size:${size}px`}>Compact</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .wordmark .display {
+    color: var(--ink-on-inverse);
+  }
+</style>

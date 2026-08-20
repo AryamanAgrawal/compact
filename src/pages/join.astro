@@ -1,0 +1,256 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import { commitments, audiences, org } from '@/data/compact';
+import { href } from '@/lib/url';
+---
+
+<Base
+  title="Join as a company"
+  description="Member companies send practitioners into a classroom for three days. No curriculum work falls on the school."
+>
+  <PageHeader
+    label="Join as a company"
+    title="Send your practitioners into a classroom."
+    lede="Member companies commit hours and people, not a curriculum. The course drops into an existing school or after school program, and everything students need is in the room."
+  />
+
+  <section class="section">
+    <SectionHead
+      label="What a member company commits"
+      title="Three things, and none of them is money for materials."
+      copy="The commitment is stated in hours and people so a company can say yes or no to something concrete."
+    />
+
+    <div class="tiles tiles--3">
+      {
+        commitments.map((c) => (
+          <article class="commit">
+            <div class="c-no display">{c.number}</div>
+            <h3>{c.title}</h3>
+            <p>{c.copy}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--inverse">
+    <SectionHead
+      label="What instructors do not do"
+      title="This is not a recruiting event."
+      copy="The rules below are in the instructor run sheet, and they are the reason schools let practitioners into the room."
+    />
+
+    <ul class="nots">
+      <li>No pitching your company, your product, or your industry.</li>
+      <li>No advice on what a student should study or where they should work.</li>
+      <li>No branded material of any kind in the room.</li>
+      <li>No position taken on whether AI is good or bad. Students reach their own conclusions.</li>
+      <li>Nothing implying that not knowing this puts anyone behind.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <SectionHead
+      label="Who this has to work for"
+      title="Four audiences, one course."
+      copy="Every decision about the course and this site answers one of the four below."
+    />
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Audience</th>
+            <th scope="col">What we owe them</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            audiences.map((a) => (
+              <tr>
+                <th scope="row">{a.who}</th>
+                <td>{a.need}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="cta-band">
+      <div>
+        <h2 class="display">The term for participating companies is open.</h2>
+        <p>Talk with us before it settles. San Francisco is the first chapter.</p>
+      </div>
+      <a href={`mailto:${org.contactEmail}`} class="btn">Start a conversation</a>
+    </div>
+  </section>
+
+  <p class="foot-note">
+    Reading the course first is the fastest way to understand the commitment.
+    <a href={href('course')}>See the three day outline</a>.
+  </p>
+</Base>
+
+<style>
+  .commit {
+    background: var(--surface-raised);
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition:
+      transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      box-shadow 0.25s ease;
+  }
+  .commit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(20, 24, 28, 0.12);
+    z-index: 2;
+  }
+
+  .c-no {
+    font-size: var(--t-30);
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .commit h3 {
+    font-size: var(--t-20);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .commit p {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    opacity: 0.82;
+    margin: 0;
+  }
+
+  .nots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-on-inverse);
+    border: 1px solid var(--line-on-inverse);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 760px) {
+    .nots {
+      grid-template-columns: 1fr;
+    }
+  }
+  .nots li {
+    background: var(--surface-inverse);
+    padding: 22px 24px;
+    font-size: var(--t-15);
+    line-height: 1.55;
+    color: #d3d8d6;
+    position: relative;
+    padding-left: 52px;
+  }
+  .nots li::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 30px;
+    width: 14px;
+    height: 1.5px;
+    background: var(--accent-on-inverse);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-raised);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+  }
+
+  thead th {
+    background: var(--surface-inverse);
+    color: var(--ink-on-inverse);
+    text-align: left;
+    font-size: var(--t-11);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    font-weight: 700;
+  }
+
+  tbody th {
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--t-15);
+    padding: 18px 20px;
+    width: 38%;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody td {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    padding: 18px 20px;
+    opacity: 0.82;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cta-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(28px, 4vw, 38px) clamp(24px, 4vw, 40px);
+  }
+  .cta-band h2 {
+    font-size: var(--t-display-sm);
+    margin: 0 0 8px;
+    max-width: 22ch;
+  }
+  .cta-band p {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .foot-note {
+    padding: 0 var(--gutter) var(--section-y);
+    font-size: var(--t-14);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .foot-note a {
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+  }
+  .foot-note a:hover {
+    border-bottom-color: var(--accent);
+  }
+</style>

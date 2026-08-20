@@ -1,0 +1,213 @@
+---
+import Base from '@/layouts/Base.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import Moves from '@/components/Moves.astro';
+import SectorWall from '@/components/SectorWall.astro';
+import ClassCompact from '@/components/ClassCompact.astro';
+import { heroStat } from '@/data/compact';
+import { href } from '@/lib/url';
+---
+
+<Base>
+  <section class="hero">
+    <svg class="cables" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0 20 H 1600" stroke="currentColor" stroke-width="1" opacity="0.55"></path>
+      <path d="M -60 50 Q 800 340 1660 50" fill="none" stroke="currentColor" stroke-width="1.4"
+      ></path>
+      <g stroke="currentColor" stroke-width="1">
+        <line x1="155" y1="20" x2="155" y2="114"></line>
+        <line x1="370" y1="20" x2="370" y2="159"></line>
+        <line x1="585" y1="20" x2="585" y2="186"></line>
+        <line x1="800" y1="20" x2="800" y2="195"></line>
+        <line x1="1115" y1="20" x2="1115" y2="186"></line>
+        <line x1="1330" y1="20" x2="1330" y2="159"></line>
+        <line x1="1545" y1="20" x2="1545" y2="114"></line>
+      </g>
+    </svg>
+
+    <div class="hero-inner">
+      <span class="label">Day one, foundations and discovery</span>
+      <h1 class="display">Students build first. We explain after.</h1>
+      <p class="lede">
+        Day one opens with a thirty minute build in groups of three or four, using AI to make a page
+        about something they care about, before any lecture. By the end of the day, every student has
+        made something, seen where AI gets it wrong, learned four moves for working with it, and
+        picked a project of their own to build next.
+      </p>
+
+      <div class="hero-cta">
+        <a href={href('course')} class="btn">See the course</a>
+        <a href={href('join')} class="link-arrow">Join as a member company &rarr;</a>
+      </div>
+
+      <div class="hero-stat">
+        <div class="num display">{heroStat.value}</div>
+        <p class="cap">
+          {heroStat.copy} Source: <a
+            href={heroStat.source.url}
+            target="_blank"
+            rel="noopener">{heroStat.source.label}</a
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <SectionHead
+      label="Four ways to work with AI"
+      title="Hand Off, Ask, Check, Own."
+      copy="Students already do all four of these in the first thirty minutes. This block just gives them names, mapped to delegation, description, discernment, and diligence."
+    />
+    <Moves />
+  </section>
+
+  <section class="section section--inverse">
+    <SectionHead
+      label="Where AI already shows up"
+      title="Eight examples, none of them tech jobs."
+      copy="Nursing, radiology, construction, music, film, food service, baseball, and farming. Every figure below carries a source, and students see one more from an instructor's own job that week."
+    />
+    <SectorWall />
+  </section>
+
+  <section class="section">
+    <SectionHead
+      label="The class compact"
+      title="Five shared rules, agreed on day one."
+      copy="Everyone in the room, students, teachers, and practitioners, is a partner under the same agreement."
+    />
+    <ClassCompact />
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="teaser">
+      <div class="t-copy">
+        <h2 class="display">Three days. One build, eight examples, and a project of your own.</h2>
+        <p>
+          Day one is foundations and discovery. Day two is two hours of build time on the project
+          each student picks. Day three, they present it to the room.
+        </p>
+      </div>
+      <a href={href('course')} class="btn">Read the full course</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: var(--surface-inverse);
+    color: var(--ink-on-inverse);
+    padding: clamp(64px, 8vw, 96px) var(--gutter) clamp(52px, 6vw, 64px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Height is fixed to the viewBox height so the cable keeps its sag. Letting
+     it stretch to the full hero turns the motif into a scribble. */
+  .cables {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 240px;
+    color: var(--accent);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero .label {
+    color: var(--accent-on-inverse);
+  }
+
+  h1 {
+    font-size: var(--t-display-lg);
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .lede {
+    font-size: var(--t-17);
+    line-height: 1.65;
+    color: #d3d8d6;
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .hero-cta .link-arrow {
+    color: var(--ink-on-inverse);
+    opacity: 0.88;
+    border-bottom-color: rgba(244, 245, 243, 0.35);
+  }
+  .hero-cta .link-arrow:hover {
+    opacity: 1;
+  }
+
+  .hero-stat {
+    margin-top: 16px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(244, 245, 243, 0.14);
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-size: clamp(38px, 4.4vw, 48px);
+    line-height: 1;
+    color: var(--ink-on-inverse);
+  }
+  .hero-stat .cap {
+    font-size: var(--t-13);
+    color: var(--ink-muted-on-inverse);
+    max-width: 48ch;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .hero-stat .cap a {
+    color: #c9d0ce;
+    border-bottom: 1px solid rgba(201, 208, 206, 0.4);
+  }
+  .hero-stat .cap a:hover {
+    border-bottom-color: #c9d0ce;
+  }
+
+  .teaser {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(28px, 4vw, 38px) clamp(24px, 4vw, 40px);
+  }
+  .teaser h2 {
+    font-size: var(--t-display-sm);
+    margin: 0 0 10px;
+    max-width: 22ch;
+  }
+  .teaser p {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    opacity: 0.8;
+    margin: 0;
+    max-width: 56ch;
+  }
+</style>

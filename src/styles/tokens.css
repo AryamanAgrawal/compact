@@ -1,0 +1,92 @@
+/**
+ * Design tokens.
+ *
+ * Every colour and face used anywhere on the site resolves through a SEMANTIC
+ * token below. Nothing outside this file names a raw hex value or a font
+ * family, so switching brand systems is an edit to this one file plus the
+ * @fontsource imports in Base.astro.
+ *
+ * Two systems are defined. "Fog and Bay" is live. The original brand guide
+ * palette sits beside it, commented, so the swap is a copy and paste.
+ */
+
+:root {
+  /* ---- raw palette: Fog and Bay (live) ---- */
+  --c-ink: #14181c;
+  --c-fog: #f4f5f3;
+  --c-white: #ffffff;
+  --c-red: #c0362c;
+  --c-red-dark: #9e2b22;
+  --c-teal: #1f5c63;
+  --c-mist: #d8dedd;
+  --c-stone: #6b7573;
+
+  /* ---- raw palette: original brand guide (swap target) ----
+  --c-ink:       #241A14;  Deep Bark
+  --c-body-ink:  #3E2B22;  Bark Brown
+  --c-fog:       #F5F2ED;  Fog
+  --c-white:     #FFFFFF;
+  --c-red:       #BD362D;  Bridge Red
+  --c-red-dark:  #9D2A22;
+  --c-teal:      #2F5D3F;  Presidio Green
+  --c-mist:      #E4DDD2;  Sand
+  --c-stone:     #8C8378;  Stone
+  ---------------------------------------------------------- */
+
+  /* ---- semantic surfaces ---- */
+  --surface-page: var(--c-fog);
+  --surface-raised: var(--c-white);
+  --surface-inverse: var(--c-ink);
+
+  /* ---- semantic ink ---- */
+  --ink-primary: var(--c-ink);
+  --ink-on-inverse: var(--c-fog);
+  --ink-muted: var(--c-stone);
+  --ink-muted-on-inverse: #9aa4a2;
+  --ink-faint-on-inverse: #8b9492;
+
+  /* ---- accents. One per section, never two competing. ---- */
+  --accent: var(--c-red);
+  --accent-hover: var(--c-red-dark);
+  --accent-on-inverse: #e28a80;
+  --accent-secondary: var(--c-teal);
+
+  /* ---- lines ---- */
+  --line: var(--c-mist);
+  --line-on-inverse: rgba(244, 245, 243, 0.12);
+
+  /* ---- type ---- */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body:
+    "Public Sans Variable", "Public Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  /* Original brand guide faces:
+     --font-display: 'Fraunces', Georgia, serif;   600 weight, optical sizing auto
+     --font-body:    'Inter', system-ui, sans-serif;                            */
+
+  /* The display face is set in italic in Fog and Bay. Fraunces would be
+     upright, so the slant rides on a token too. */
+  --display-style: italic;
+  --display-weight: 400;
+
+  /* ---- scale ---- */
+  --t-10: 10px;
+  --t-11: 11px;
+  --t-12: 12px;
+  --t-13: 13px;
+  --t-14: 14px;
+  --t-15: 15px;
+  --t-17: 17px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --t-30: 30px;
+  --t-display-sm: clamp(24px, 3vw, 32px);
+  --t-display-md: clamp(28px, 3.6vw, 40px);
+  --t-display-lg: clamp(38px, 6vw, 72px);
+
+  /* ---- space ---- */
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(60px, 8vw, 88px);
+  --radius: 6px;
+  --nav-height: 68px;
+}

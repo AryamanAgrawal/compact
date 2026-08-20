@@ -1,0 +1,125 @@
+---
+import { moves } from '@/data/compact';
+
+interface Props {
+  /** The course page shows the full detail. The homepage shows summaries only. */
+  detailed?: boolean;
+}
+const { detailed = false } = Astro.props;
+---
+
+<div class:list={['tiles', 'tiles--4', { 'tiles--detailed': detailed }]}>
+  {
+    moves.map((move, i) => (
+      <article class:list={['move', i % 2 === 0 ? 'r' : 't']}>
+        <div class="m-no display">{move.number}</div>
+        <h3>{move.name}</h3>
+        <div class="m-sub">{move.competency}</div>
+        <p class="m-summary">{move.summary}</p>
+        {detailed && (
+          <ul>
+            {move.detail.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        )}
+        {detailed && <p class="m-pitfall">The pitfall: {move.pitfall}</p>}
+      </article>
+    ))
+  }
+</div>
+
+<p class="not-sequence">
+  Not a sequence. Students move between all four constantly, sometimes inside one sentence.
+</p>
+
+<style>
+  .tiles--detailed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 760px) {
+    .tiles--detailed {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .move {
+    background: var(--surface-raised);
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    transition:
+      transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      box-shadow 0.25s ease;
+  }
+  .move:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(20, 24, 28, 0.12);
+    z-index: 2;
+  }
+
+  .m-no {
+    font-size: var(--t-30);
+    line-height: 1;
+  }
+  .move.r .m-no {
+    color: var(--accent);
+  }
+  .move.t .m-no {
+    color: var(--accent-secondary);
+  }
+
+  h3 {
+    font-size: var(--t-20);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .m-sub {
+    font-size: var(--t-11);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 700;
+    margin-top: -8px;
+  }
+
+  .m-summary {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    opacity: 0.82;
+    margin: 0;
+  }
+
+  ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  li {
+    font-size: var(--t-14);
+    line-height: 1.6;
+    opacity: 0.82;
+  }
+
+  .m-pitfall {
+    font-size: var(--t-13);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 6px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .not-sequence {
+    margin: 22px 0 0;
+    font-size: var(--t-14);
+    color: var(--ink-muted);
+    font-style: italic;
+    max-width: 66ch;
+  }
+</style>

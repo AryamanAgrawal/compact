@@ -1,0 +1,47 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  copy?: string;
+}
+const { label, title, copy } = Astro.props;
+---
+
+<div class="section-head">
+  <span class="label">{label}</span>
+  <h2>{title}</h2>
+  {copy && <p>{copy}</p>}
+</div>
+
+<style>
+  .section-head {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  :global(.section--inverse) .label {
+    color: var(--accent-on-inverse);
+  }
+
+  h2 {
+    font-size: var(--t-display-md);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  p {
+    font-size: var(--t-15);
+    line-height: 1.65;
+    margin: 0;
+    max-width: 62ch;
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, org } from '@/data/compact';
+import { href } from '@/lib/url';
+---
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <Wordmark size={19} />
+    <p>{org.mission}</p>
+  </div>
+
+  <div class="footer-cols">
+    <div class="footer-col">
+      <div class="h">Site</div>
+      {nav.map((item) => <a href={href(item.path)}>{item.label}</a>)}
+    </div>
+    <div class="footer-col">
+      <div class="h">Contact</div>
+      <a href={`mailto:${org.contactEmail}`}>Get in touch</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface-inverse);
+    color: var(--ink-on-inverse);
+    padding: 56px var(--gutter) 44px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand p {
+    font-size: var(--t-14);
+    color: var(--ink-muted-on-inverse);
+    max-width: 38ch;
+    line-height: 1.6;
+    margin: 14px 0 0;
+  }
+
+  .footer-cols {
+    display: flex;
+    gap: 56px;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col .h {
+    font-size: var(--t-11);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint-on-inverse);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .footer-col a {
+    color: #c9d0ce;
+    font-size: var(--t-14);
+    transition: color 0.15s ease;
+  }
+  .footer-col a:hover {
+    color: var(--ink-on-inverse);
+  }
+
+  @media (max-width: 560px) {
+    .footer-cols {
+      gap: 36px;
+    }
+  }
+</style>
