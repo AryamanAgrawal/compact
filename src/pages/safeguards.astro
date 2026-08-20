@@ -1,0 +1,684 @@
+---
+import Base from "@/layouts/Base.astro";
+import { href } from "@/lib/url";
+import { org } from "@/data/compact";
+import {
+  safeguardsMeta,
+  atAGlance,
+  classCompact,
+  privacyNever,
+  privacyCommitments,
+  supplies,
+  nothingToSell,
+  whoIsInTheRoom,
+} from "@/data/safeguards";
+
+/**
+ * Presidio Green owns this page. The only Bridge Red on it is the closing call
+ * to action, which is its own section.
+ */
+const contact = {
+  name: "Aryaman Agrawal",
+  email: org.contactEmail,
+};
+---
+
+<Base
+  title="Integrity, privacy, and cost"
+  description="Everything a school needs in order to approve the course: the class compact in full, academic integrity, student privacy, and what it costs, which is nothing."
+>
+  <!-- 1. Page header -->
+  <section class="section accent-green head">
+    <div class="wrap head-grid">
+      <div class="head-main">
+        <p class="eyebrow">{safeguardsMeta.eyebrow}</p>
+        <h1>{safeguardsMeta.title}</h1>
+        <p class="lede">{safeguardsMeta.lede}</p>
+      </div>
+
+      <aside class="glance" aria-label="At a glance">
+        <p class="glance-label">The short answers</p>
+        <ul class="glance-list">
+          {
+            atAGlance.map((item) => (
+              <li>
+                <svg
+                  class="glance-mark"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 8.6 6.2 12.8 14 3.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                  />
+                </svg>
+                <span>
+                  <strong>{item.label}.</strong> {item.detail}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. The class compact, in full -->
+  <section class="section accent-green section--flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The class compact</p>
+        <h2>The five rules everyone in the room agrees to.</h2>
+        <p>
+          They are read aloud on day one and they hold for all three days.
+          Students, teachers, and visiting practitioners are under the same
+          agreement, and the instructors are held to it in front of the room.
+        </p>
+      </div>
+
+      <ol class="rules">
+        {
+          classCompact.map((rule) => (
+            <li class="rule-tile">
+              <span class="rule-no display">{rule.no}</span>
+              <h3 class="rule-title">{rule.title}</h3>
+              <p class="rule-body">{rule.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="callout compact-note">
+        <p class="callout-label">Where your policy is stricter</p>
+        <p>
+          Before anything else on day one, the instructor reads the host
+          school's own AI policy aloud and writes it on the board. Where that
+          policy is stricter than the five rules above, it governs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Academic integrity -->
+  <section class="section accent-green section--raised">
+    <div class="wrap split">
+      <div class="split-main">
+        <div class="section-head">
+          <p class="eyebrow">Academic integrity</p>
+          <h2>Nothing is graded, so there is nothing to cheat on.</h2>
+        </div>
+        <div class="prose">
+          <p>
+            No part of the course carries a grade or a score, which removes the
+            usual incentive entirely. The course still teaches the disclosure
+            habit that matters in the classes where work is graded, because that
+            habit is the thing a student takes with them.
+          </p>
+          <p>
+            Own, one of the four moves the course teaches, is where it is
+            taught. Students say what they used and what they changed, and one
+            line is enough. If a student cannot explain how a part of their
+            project works, it does not get presented.
+          </p>
+          <p>
+            Day three is every student explaining their own project in front of
+            the room, in their own words, taking questions from their
+            classmates. That is the strongest integrity check the course has,
+            and it is built into the structure rather than bolted on.
+          </p>
+          <p>
+            <a class="xlink" href={href("course")}
+              >Read the four moves the course teaches</a
+            >.
+          </p>
+        </div>
+      </div>
+
+      <figure class="pullquote split-aside">
+        <p>I used AI for the first draft and rewrote the middle.</p>
+        <figcaption>
+          The disclosure line from the course material, said out loud on day
+          three
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Student privacy -->
+  <section class="section accent-green section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Student privacy</p>
+        <h2>Nothing personal goes into a tool.</h2>
+        <p>
+          This is the first ground rule read aloud on day one, before any
+          student opens anything, and it covers a student's own details and a
+          classmate's equally.
+        </p>
+      </div>
+
+      <div class="privacy">
+        <div class="privacy-panel">
+          <p class="panel-label">Never goes in</p>
+          <ul class="chips">
+            {privacyNever.map((item) => <li class="chip">{item}</li>)}
+          </ul>
+          <p class="panel-note">
+            Whether the detail belongs to the student typing it or to somebody
+            sitting next to them.
+          </p>
+        </div>
+
+        <div class="privacy-panel">
+          <p class="panel-label">What the Compact does not do</p>
+          <ul class="list">
+            {privacyCommitments.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="panel-note">
+            We ask the site contact about a photo release before any student
+            work is shown, recorded, or published, and we do not publish work
+            without one.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Why blind trust fails -->
+  <section class="section accent-green section--inverse">
+    <div class="wrap split split--wide">
+      <div class="split-main">
+        <div class="section-head">
+          <p class="eyebrow">Why blind trust fails</p>
+          <h2>A plausible answer and a correct answer look the same.</h2>
+        </div>
+        <div class="prose">
+          <p>
+            To the model there is no difference between the two, and it has no
+            way to signal which one it just gave you. It states a wrong answer
+            in the same confident voice it uses for a right one, with no tone
+            change, no warning, and no hedge.
+          </p>
+          <p>
+            Check, the third of the four moves, exists for exactly this.
+            Students learn to check names, numbers, dates, quotes, prices,
+            links, and anything they would repeat to somebody as a fact.
+          </p>
+          <p>
+            They are also shown real public failures, including a drive thru
+            voice system that fell apart on video and a line calling system left
+            switched off in the middle of a match at Wimbledon. The point is
+            that these tools break in front of people, and somebody has to be
+            watching.
+          </p>
+          <p>
+            <a class="xlink" href={href("where-ai-shows-up")}
+              >See where AI already shows up, with sources</a
+            >.
+          </p>
+        </div>
+      </div>
+
+      <div class="questions">
+        <p class="panel-label">Two questions that work on any output</p>
+        <p class="question display">How would I know if this were wrong?</p>
+        <hr class="rule" />
+        <p class="question display">Where would this have come from?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Cost -->
+  <section class="section accent-green">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Cost</p>
+        <h2>Free to the school and free to the program.</h2>
+        <p>
+          There is no fee, no license, and no per student charge. The whole of
+          the cost answer is who supplies what.
+        </p>
+      </div>
+
+      <div class="tiles tiles--3">
+        {
+          supplies.map((row) => (
+            <div class="tile card--marked">
+              <p class="panel-label">{row.party}</p>
+              <p class="supply-copy">{row.provides}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Nothing to sell -->
+  <section class="section accent-green section--raised">
+    <div class="wrap split split--reverse">
+      <div class="split-main">
+        <div class="section-head">
+          <p class="eyebrow">Nothing to sell</p>
+          <h2>The Compact takes no position on AI.</h2>
+        </div>
+        <div class="prose">
+          <p>
+            We do not tell students whether AI is good or bad, and we do not
+            steer anyone toward a career in technology. Students examine what
+            the tools do, where they fail, and what that means for work they
+            care about, then reach their own conclusions.
+          </p>
+        </div>
+      </div>
+
+      <ul class="list split-aside">
+        {nothingToSell.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Who is in the room -->
+  <section class="section accent-green section--flush-top">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who is in the room</p>
+        <h2>Practitioners teach it, and your staff stays with them.</h2>
+      </div>
+
+      <div class="room">
+        {
+          whoIsInTheRoom.map((fact) => (
+            <article class="card card--marked">
+              <h3 class="card-title">{fact.title}</h3>
+              <p>{fact.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Ask before you approve -->
+  <section class="section accent-red section--inverse">
+    <div class="wrap ask">
+      <div class="ask-main">
+        <p class="eyebrow">Ask before you approve</p>
+        <h2>If this page did not answer it, ask the person who wrote it.</h2>
+        <p class="muted">
+          Board members, district staff, and site council members reach {
+            contact.name
+          } directly at the address below. There is no form in between, and
+          questions about integrity, privacy, or cost are answered in writing so
+          you can forward the reply.
+        </p>
+        <div class="actions">
+          <a class="btn" href={`mailto:${contact.email}`}>
+            Email {contact.name}
+          </a>
+          <span class="ask-address">{contact.email}</span>
+        </div>
+      </div>
+
+      <div class="ask-aside">
+        <p class="panel-label">Also useful</p>
+        <ul class="list-plain">
+          <li>
+            <a class="link" href={href("host")}
+              >What a site provides, and how a session is scheduled</a
+            >
+          </li>
+          <li>
+            <a class="link" href={href("sources")}
+              >Every statistic on this site, with its source</a
+            >
+          </li>
+          <li>
+            <a class="link" href={href("course")}
+              >The three day course, hour by hour</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---- 1. header ---- */
+  .head {
+    padding-bottom: var(--space-8);
+  }
+
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: end;
+  }
+
+  .head-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .head-main h1 {
+    max-width: 19ch;
+  }
+
+  .glance {
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .glance-label,
+  .panel-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .glance-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  .glance-list li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+    font-size: var(--t-15);
+    line-height: 1.55;
+  }
+
+  .glance-mark {
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  /* ---- 2. the class compact ---- */
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .rule-tile {
+    background: var(--surface-raised);
+    border-top: 3px solid var(--accent);
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .rule-no {
+    font-size: var(--t-28);
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .rule-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    letter-spacing: var(--display-tracking);
+    font-size: var(--t-20);
+    line-height: 1.2;
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  .rule-body {
+    font-size: var(--t-15);
+    line-height: 1.6;
+  }
+
+  .compact-note {
+    margin-top: var(--space-6);
+  }
+
+  /* ---- shared two column split ---- */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .split--wide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .split--reverse .split-main {
+    order: 2;
+  }
+
+  .split--reverse .split-aside {
+    order: 1;
+  }
+
+  .split-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .split-aside {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-6));
+  }
+
+  .xlink {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+  }
+
+  .xlink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section--inverse .xlink {
+    color: var(--accent-on-inverse);
+  }
+
+  /* ---- 4. privacy ---- */
+  .privacy {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .privacy-panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--line-on-sand);
+    border-radius: var(--radius);
+    padding: var(--space-6) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .chip {
+    font-size: var(--t-15);
+    font-weight: 600;
+    color: var(--ink-strong);
+    background: var(--surface-sand);
+    border: 1px solid var(--line-on-sand);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+  }
+
+  .panel-note {
+    font-size: var(--t-15);
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+
+  /* ---- 5. blind trust ---- */
+  .questions {
+    border: 1px solid var(--line-on-inverse);
+    border-left: 3px solid var(--accent-on-inverse);
+    border-radius: var(--radius);
+    padding: var(--space-6) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .questions .panel-label {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .question {
+    font-size: var(--t-display-sm);
+    line-height: 1.25;
+    color: var(--ink-on-inverse);
+    max-width: 20ch;
+  }
+
+  /* ---- 6. cost ---- */
+  .tiles .card--marked {
+    border-top: 3px solid var(--accent);
+  }
+
+  .supply-copy {
+    font-size: var(--t-15);
+    line-height: 1.6;
+  }
+
+  /* ---- 8. who is in the room ---- */
+  .room {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .room p {
+    font-size: var(--t-15);
+    line-height: 1.6;
+  }
+
+  /* ---- 9. ask ---- */
+  .ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .ask-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ask-main .actions {
+    margin-top: var(--space-2);
+  }
+
+  .ask-address {
+    font-size: var(--t-15);
+    color: var(--ink-muted-on-inverse);
+    overflow-wrap: anywhere;
+  }
+
+  .ask-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    border-top: 1px solid var(--line-on-inverse);
+    padding-top: var(--space-5);
+  }
+
+  .ask-aside .panel-label {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .ask-aside li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--t-15);
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1080px) {
+    .rules {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .head-grid,
+    .split,
+    .split--wide,
+    .privacy,
+    .ask {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .split--reverse .split-main,
+    .split--reverse .split-aside {
+      order: initial;
+    }
+    .split-aside {
+      position: static;
+    }
+    .head-main h1 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .rules {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    .glance,
+    .rule-tile,
+    .privacy-panel,
+    .card,
+    .tile {
+      break-inside: avoid;
+    }
+    .split-aside {
+      position: static;
+    }
+  }
+</style>

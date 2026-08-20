@@ -1,0 +1,743 @@
+---
+import Base from "@/layouts/Base.astro";
+import { href } from "@/lib/url";
+import { org } from "@/data/compact";
+import {
+  header,
+  contents,
+  prep,
+  buildPanels,
+  yourJob,
+  stalls,
+  boardColumns,
+  debrief,
+  quietRoom,
+  exampleBeats,
+  exampleSubjects,
+  exampleDoNot,
+  ideation,
+  closing,
+} from "@/data/instructors";
+
+/** One geometric mark per preparation card, in the order of `prep`. */
+const prepMarks: string[][] = [
+  ["M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z", "M12 7v5l3.6 2.1"],
+  ["M3 5h18v11H3z", "M9 20h6"],
+  ["M4 4h16v11H9.5L4 19.5z", "M12 7.5v3.5", "M12 12.8v.2"],
+  ["M5.5 8h13l-1 12h-11z", "M9 8V6.2a3 3 0 0 1 6 0V8"],
+];
+---
+
+<Base
+  title="For instructors"
+  description="The instructor run sheet for Day 1: what to set up, how to run the build, what to say when a group stalls, and how ideation and pitches work."
+>
+  <header class="section section--inverse accent-green hero">
+    <div class="wrap hero-grid">
+      <div class="hero-lead">
+        <span class="eyebrow">{header.eyebrow}</span>
+        <h1>{header.title}</h1>
+        <p class="lede">{header.lede}</p>
+      </div>
+
+      <nav class="rail" aria-label="On this page">
+        <span class="eyebrow eyebrow--muted rail-label">The run sheet</span>
+        <ul class="rail-list">
+          {
+            contents.map((entry, i) => (
+              <li>
+                <a class="rail-link" href={`#${entry.id}`}>
+                  <span class="rail-no">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span class="rail-text">{entry.label}</span>
+                  <span class="rail-meta">{entry.meta}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section accent-green" id="before">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Twenty minutes before</span>
+        <h2>Before students arrive.</h2>
+        <p>
+          The build starts on a clock, so everything below happens while the
+          room is still empty. Four lists, and none of them take long.
+        </p>
+      </div>
+
+      <div class="tiles tiles--2 prep">
+        {
+          prep.map((card, i) => (
+            <article class="tile prep-card">
+              <svg
+                class="mark"
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {prepMarks[i]!.map((d) => (
+                  <path d={d} />
+                ))}
+              </svg>
+              <h3 class="card-title">{card.title}</h3>
+              <p class="prep-note">{card.note}</p>
+              <ul class="list prep-list">
+                {card.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand accent-green" id="build">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Block two, thirty minutes</span>
+        <h2>Running the build.</h2>
+        <p>
+          Groups of three to four make a one page site for something they care
+          about, before any teaching. You form the groups, you keep the
+          keyboard moving, and you keep the clock out loud.
+        </p>
+      </div>
+
+      <div class="build-grid">
+        {
+          buildPanels.map((panel) => (
+            <article class="card card--marked build-card">
+              <h3 class="card-title">{panel.title}</h3>
+              <p class="prep-note">{panel.note}</p>
+              <ul class="list">
+                {panel.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+
+        <article class="card card--inverse job">
+          <div class="job-head">
+            <span class="eyebrow">30 min</span>
+            <h3 class="card-title">{yourJob.title}</h3>
+          </div>
+          <ul class="list job-list">
+            {yourJob.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section accent-green" id="stalls">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Eight of them, every time</span>
+        <h2>Common stalls, and what to say.</h2>
+        <p>
+          Every one of these happens in a real room. The answer on the right is
+          the one that gets the table moving again in under a minute.
+        </p>
+      </div>
+
+      <ol class="stalls">
+        {
+          stalls.map((row, i) => (
+            <li class="stall">
+              <span class="stall-no display">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="stall-title">{row.stall}</h3>
+              <p class="stall-say">{row.say}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--inverse accent-green" id="debrief">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Block three, twelve minutes</span>
+        <h2>Running the debrief.</h2>
+        <p>
+          The board goes up in their words and stays up for the rest of the
+          day. Four columns, drawn before the build, and you fill them from
+          what the room says.
+        </p>
+      </div>
+
+      <div class="tiles tiles--4 board">
+        {
+          boardColumns.map((col) => (
+            <div class="tile board-col">
+              <span class="board-head">{col.head}</span>
+              <p class="board-copy">{col.copy}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="debrief-grid">
+        {
+          debrief.map((card) => (
+            <article class="debrief-card">
+              <h3 class="card-title">{card.title}</h3>
+              <p class="prep-note prep-note--inverse">{card.note}</p>
+              <ul class="list">
+                {card.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+
+        <aside class="callout quiet">
+          <span class="callout-label">{quietRoom.label}</span>
+          <p>{quietRoom.copy}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section accent-green" id="example">
+    <div class="wrap example-grid">
+      <div class="example-lead">
+        <span class="eyebrow">Required, ninety seconds</span>
+        <h2>Your own example.</h2>
+        <p class="measure">
+          You use these tools professionally, which is the only thing that
+          keeps this course current. One real story from your own week beats
+          every sector on the slides before it.
+        </p>
+
+        <ol class="beats">
+          {
+            exampleBeats.map((beat, i) => (
+              <li class="beat">
+                <span class="beat-no display">{i + 1}</span>
+                <span class="beat-copy">{beat}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="example-side">
+        <article class="card card--sand">
+          <h3 class="card-title">Good subjects</h3>
+          <ul class="list">
+            {exampleSubjects.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+
+        <aside class="callout">
+          <span class="callout-label">Do not</span>
+          <ul class="list-plain donot">
+            {exampleDoNot.map((item) => <li>{item}</li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--raised accent-green" id="ideation">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Block seven, twenty three minutes</span>
+        <h2>Ideation, pitches, and teams.</h2>
+        <p>
+          This is the block that makes day two possible, so it does not get
+          cut. Every student leaves the room with a project and a card.
+        </p>
+      </div>
+
+      <ol class="blocks">
+        {
+          ideation.map((block) => (
+            <li class="block">
+              <div class="block-time">
+                <span class="block-dur display">{block.duration}</span>
+              </div>
+              <div class="block-body">
+                <h3 class="card-title">{block.title}</h3>
+                <ul class="list">
+                  {block.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                {block.aside && (
+                  <aside class="callout">
+                    <span class="callout-label">{block.aside.label}</span>
+                    <p>{block.aside.copy}</p>
+                  </aside>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--inverse accent-green closing">
+    <div class="wrap closing-grid">
+      <div class="closing-lead">
+        <span class="eyebrow">{closing.eyebrow}</span>
+        <h2>{closing.title}</h2>
+        <p class="lede">{closing.copy}</p>
+      </div>
+
+      <div class="closing-actions">
+        <a class="link-arrow" href={`mailto:${org.contactEmail}`}>
+          <span>{org.contactEmail}</span>
+          <svg
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 10h11" />
+            <path d="M10.5 5.5 15 10l-4.5 4.5" />
+          </svg>
+        </a>
+        <a class="link-arrow" href={href("join")}>
+          <span>Bring your company into the Compact</span>
+          <svg
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 10h11" />
+            <path d="M10.5 5.5 15 10l-4.5 4.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section[id] {
+    scroll-margin-top: calc(var(--nav-height) + 8px);
+  }
+
+  /* ---- header ---- */
+  .hero {
+    padding-top: clamp(52px, 6vw, 80px);
+    padding-bottom: clamp(52px, 6vw, 80px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .hero-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-lead .lede {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .rail {
+    border-top: 2px solid var(--accent-on-inverse);
+    padding-top: var(--space-4);
+  }
+
+  .rail .rail-label {
+    color: var(--ink-faint-on-inverse);
+    margin-bottom: var(--space-2);
+  }
+
+  .rail-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+  }
+
+  .rail-link {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-on-inverse);
+    color: var(--ink-on-inverse);
+    font-size: var(--t-15);
+    transition: color 0.15s ease;
+  }
+  .rail-link:hover .rail-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rail-no {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    color: var(--accent-on-inverse);
+  }
+
+  .rail-meta {
+    font-size: var(--t-12);
+    color: var(--ink-faint-on-inverse);
+    white-space: nowrap;
+  }
+
+  /* ---- before students arrive ---- */
+  .prep-card {
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5) var(--space-7);
+  }
+
+  .mark {
+    color: var(--accent);
+  }
+
+  .prep-note {
+    font-size: var(--t-15);
+    color: var(--ink-primary);
+    max-width: 40ch;
+  }
+  .prep-note--inverse {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .prep-list {
+    margin-top: var(--space-1);
+    font-size: var(--t-15);
+  }
+
+  /* ---- running the build ---- */
+  .build-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .build-card {
+    gap: var(--space-3);
+  }
+
+  .job {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(20px, 4vw, 56px);
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .job-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* The job card is Deep Bark inside a Sand section, so its green lifts. */
+  .job .job-head .eyebrow {
+    color: var(--accent-on-inverse);
+  }
+
+  .job-list {
+    font-size: var(--t-16);
+    max-width: 62ch;
+  }
+  .job-list > li::before {
+    background: var(--accent-on-inverse);
+  }
+
+  /* ---- common stalls ---- */
+  .stalls {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .stall {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 0.9fr) minmax(0, 1.5fr);
+    gap: clamp(12px, 2.5vw, 32px);
+    align-items: start;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stall-no {
+    font-size: var(--t-20);
+    color: var(--accent);
+    line-height: 1.4;
+  }
+
+  .stall-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    font-size: var(--t-20);
+    line-height: 1.35;
+    letter-spacing: var(--display-tracking);
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  .stall-say {
+    font-size: var(--t-16);
+    line-height: 1.65;
+  }
+
+  /* ---- debrief ---- */
+  .board {
+    margin-bottom: var(--space-6);
+  }
+
+  .board-col {
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-top: 3px solid var(--accent-on-inverse);
+  }
+
+  .board-head {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--t-12);
+    letter-spacing: var(--eyebrow-tracking);
+    color: var(--ink-on-inverse);
+  }
+
+  .board-copy {
+    font-size: var(--t-14);
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .debrief-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .debrief-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .debrief-card .card-title {
+    color: var(--ink-on-inverse);
+  }
+  .debrief-card .list {
+    font-size: var(--t-15);
+    color: var(--ink-muted-on-inverse);
+  }
+  .debrief-card .list > li::before {
+    background: var(--accent-on-inverse);
+  }
+
+  .quiet {
+    grid-column: 1 / -1;
+  }
+
+  /* ---- your own example ---- */
+  .example-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .example-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .beats {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: var(--space-4);
+  }
+
+  .beat {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-4);
+    background: var(--surface-page);
+    padding: var(--space-4) 0;
+  }
+
+  .beat-no {
+    font-size: var(--t-24);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .beat-copy {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    font-size: var(--t-display-xs);
+    line-height: 1.35;
+    letter-spacing: var(--display-tracking);
+    color: var(--ink-strong);
+  }
+
+  .example-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+  }
+
+  .donot {
+    font-size: var(--t-15);
+    gap: var(--space-2);
+  }
+
+  /* ---- ideation ---- */
+  .blocks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 44px);
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--line);
+  }
+  .block:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block-time {
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-4);
+  }
+
+  .block-dur {
+    font-size: var(--t-24);
+    color: var(--ink-strong);
+  }
+
+  .block-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* ---- closing ---- */
+  .closing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: end;
+  }
+
+  .closing-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .closing-lead .lede {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1000px) {
+    .hero-grid,
+    .example-grid,
+    .closing-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .example-side {
+      position: static;
+    }
+    .closing-grid {
+      align-items: start;
+    }
+    .job {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .debrief-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .build-grid,
+    .debrief-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stall {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+    .stall-say {
+      grid-column: 2;
+    }
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .block-time {
+      border-left: 0;
+      border-top: 2px solid var(--accent);
+      padding-left: 0;
+      padding-top: var(--space-2);
+    }
+    .beat {
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+</style>

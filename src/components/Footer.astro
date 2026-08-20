@@ -1,78 +1,187 @@
 ---
-import Wordmark from './Wordmark.astro';
-import { nav, org } from '@/data/compact';
-import { href } from '@/lib/url';
+import Logo from "@/components/Logo.astro";
+import { org } from "@/data/compact";
+import { href } from "@/lib/url";
+
+/**
+ * Deep Bark. The mission, every route on the site including the four the
+ * header does not carry, and one way to reach a person.
+ */
+const groups = [
+  {
+    title: "The course",
+    links: [
+      { label: "The course", path: "course" },
+      { label: "Where AI already shows up", path: "where-ai-shows-up" },
+      { label: "For instructors", path: "instructors" },
+    ],
+  },
+  {
+    title: "Take part",
+    links: [
+      { label: "Join as a member company", path: "join" },
+      { label: "Bring the course to your program", path: "host" },
+    ],
+  },
+  {
+    title: "The Compact",
+    links: [
+      { label: "About the Compact", path: "about" },
+      { label: "Integrity, privacy, and cost", path: "safeguards" },
+      { label: "Sources", path: "sources" },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="footer-brand">
-    <Wordmark size={19} />
-    <p>{org.mission}</p>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href={href("")} aria-label={`${org.name}, home`}>
+        <Logo variant="reduced" tone="dark" label={org.name} />
+      </a>
+      <p class="footer-mission">{org.mission}</p>
+      <p class="footer-contact">
+        <a href={`mailto:${org.contactEmail}`}>{org.contactEmail}</a>
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      {
+        groups.map((group) => (
+          <div class="footer-group">
+            <h2 class="footer-group-title">{group.title}</h2>
+            <ul class="footer-list">
+              {group.links.map((link) => (
+                <li>
+                  <a class="footer-link" href={href(link.path)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
   </div>
 
-  <div class="footer-cols">
-    <div class="footer-col">
-      <div class="h">Site</div>
-      {nav.map((item) => <a href={href(item.path)}>{item.label}</a>)}
-    </div>
-    <div class="footer-col">
-      <div class="h">Contact</div>
-      <a href={`mailto:${org.contactEmail}`}>Get in touch</a>
-    </div>
+  <div class="footer-base">
+    <p>{org.name}, San Francisco, California.</p>
+    <p>&copy; {year}</p>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background: var(--surface-inverse);
-    color: var(--ink-on-inverse);
-    padding: 56px var(--gutter) 44px;
+  .footer {
+    background: var(--c-deep-bark);
+    color: var(--c-fog);
+    padding: var(--space-9) var(--gutter) var(--space-6);
+  }
+
+  .footer-inner {
+    max-width: var(--content-max);
+    margin-inline: auto;
     display: flex;
-    justify-content: space-between;
-    gap: 40px;
     flex-wrap: wrap;
+    gap: var(--space-8);
+    justify-content: space-between;
   }
 
-  .footer-brand p {
-    font-size: var(--t-14);
-    color: var(--ink-muted-on-inverse);
-    max-width: 38ch;
-    line-height: 1.6;
-    margin: 14px 0 0;
-  }
-
-  .footer-cols {
-    display: flex;
-    gap: 56px;
-  }
-
-  .footer-col {
+  .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-4);
+    max-width: 34ch;
   }
 
-  .footer-col .h {
-    font-size: var(--t-11);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--ink-faint-on-inverse);
+  .footer-mission {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-size: var(--t-20);
+    line-height: 1.35;
+    letter-spacing: var(--display-tracking);
+    color: var(--c-fog);
+    margin: 0;
+  }
+
+  .footer-contact {
+    margin: 0;
+    font-size: var(--t-15);
+  }
+
+  .footer-contact a {
+    color: var(--c-sand);
+    border-bottom: 1px solid var(--line-on-inverse);
+  }
+
+  .footer-contact a:hover {
+    border-bottom-color: var(--c-sand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  .footer-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .footer-group-title {
+    font-family: var(--font-body);
     font-weight: 700;
-    margin-bottom: 4px;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--c-sand);
+    margin: 0;
   }
 
-  .footer-col a {
-    color: #c9d0ce;
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-link {
+    font-size: var(--t-15);
+    color: var(--c-fog);
+    opacity: 0.8;
+    transition: opacity 0.15s ease;
+  }
+
+  .footer-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-base {
+    max-width: var(--content-max);
+    margin: var(--space-8) auto 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line-on-inverse);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    justify-content: space-between;
     font-size: var(--t-14);
-    transition: color 0.15s ease;
-  }
-  .footer-col a:hover {
-    color: var(--ink-on-inverse);
+    color: var(--ink-faint-on-inverse);
   }
 
-  @media (max-width: 560px) {
-    .footer-cols {
-      gap: 36px;
-    }
+  .footer-base p {
+    margin: 0;
   }
 </style>

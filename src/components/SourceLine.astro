@@ -1,0 +1,60 @@
+---
+/**
+ * The visible source line every statistic on the site carries.
+ *
+ * One component so the label, the separator, the outbound link attributes, and
+ * the Bark Brown caption treatment stay identical everywhere, instead of nine
+ * hand-rolled variants drifting apart.
+ */
+interface Source {
+  label: string;
+  url: string;
+}
+
+interface Props {
+  sources: Source | readonly Source[];
+  /** Set false where the surrounding copy already says "Source". */
+  labelled?: boolean;
+  /** Trailing sentence, e.g. a corroborating figure or a company-reported note. */
+  note?: string;
+  /** Table cells set this false: the cell is the sentence. */
+  period?: boolean;
+  /** Inline contexts such as a table cell need a span. */
+  as?: "p" | "span";
+  class?: string;
+}
+
+const {
+  sources,
+  labelled = true,
+  note,
+  period = true,
+  as: Tag = "p",
+  class: className = "",
+} = Astro.props;
+
+const list = Array.isArray(sources) ? sources : [sources as Source];
+
+const escape = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+/* Built as one string because JSX whitespace would otherwise open a gap in
+   front of the closing full stop. */
+const html = [
+  labelled ? "Source: " : "",
+  list
+    .map(
+      (source) =>
+        `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a>`,
+    )
+    .join(", "),
+  period ? "." : "",
+  note ? ` ${escape(note)}` : "",
+].join("");
+---
+
+<Tag class:list={["source", className]} set:html={html} />

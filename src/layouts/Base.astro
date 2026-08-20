@@ -1,13 +1,14 @@
 ---
-import '@fontsource-variable/public-sans';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@/styles/global.css';
+import "@fontsource-variable/fraunces/standard.css";
+import "@fontsource-variable/inter";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@/styles/global.css";
 
-import Nav from '@/components/Nav.astro';
-import Footer from '@/components/Footer.astro';
-import { org } from '@/data/compact';
-import { href } from '@/lib/url';
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { org } from "@/data/compact";
+import { href } from "@/lib/url";
 
 interface Props {
   title?: string;
@@ -20,19 +21,19 @@ const pageTitle = title ? `${title} | ${org.name}` : org.name;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
   name: org.name,
   description: org.positioning,
   url: Astro.site?.href,
   areaServed: {
-    '@type': 'City',
-    name: 'San Francisco',
+    "@type": "City",
+    name: "San Francisco",
     address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'San Francisco',
-      addressRegion: 'CA',
-      addressCountry: 'US',
+      "@type": "PostalAddress",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      addressCountry: "US",
     },
   },
   email: org.contactEmail,
@@ -47,8 +48,9 @@ const schema = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#14181C" />
+    <link rel="icon" href={href("favicon.svg")} type="image/svg+xml" />
+    <meta name="theme-color" content="#241A14" />
+    <meta name="color-scheme" content="light" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -57,8 +59,12 @@ const schema = {
     <meta property="og:site_name" content={org.name} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="sitemap" href={href('sitemap-index.xml')} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <link rel="sitemap" href={href("sitemap-index.xml")} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+    />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

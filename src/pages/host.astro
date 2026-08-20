@@ -1,0 +1,885 @@
+---
+import Base from "@/layouts/Base.astro";
+import { org } from "@/data/compact";
+import { href } from "@/lib/url";
+import {
+  ambitions,
+  deviceChecks,
+  districtQuestions,
+  hostHeader,
+  requestFields,
+  sessions,
+  sharedDeviceRules,
+  siteQuestions,
+  takeaways,
+  weBring,
+  youProvide,
+} from "@/data/host";
+
+const requestSubject = "Session request: The San Francisco Compact";
+const requestBody = [
+  "Program or school name:",
+  "Neighbourhood:",
+  "Roughly how many students:",
+  "Which months work:",
+  "",
+  "Anything else we should know:",
+].join("\n");
+
+const requestMailto = `mailto:${org.contactEmail}?subject=${encodeURIComponent(
+  requestSubject,
+)}&body=${encodeURIComponent(requestBody)}`;
+---
+
+<Base
+  title="Bring the course to your program"
+  description="Three days, six to twelve hours total, delivered on your site and inside your schedule, with no curriculum work on your side."
+>
+  <!-- 1. Page header, Presidio Green -->
+  <section class="header inverse accent-green">
+    <svg
+      class="header-cables"
+      viewBox="0 0 1600 220"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M 0 18 H 1600" stroke="currentColor" stroke-width="1"></path>
+      <path
+        d="M -40 46 Q 800 320 1640 46"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"></path>
+      <g stroke="currentColor" stroke-width="1">
+        <line x1="180" y1="18" x2="180" y2="112"></line>
+        <line x1="390" y1="18" x2="390" y2="152"></line>
+        <line x1="600" y1="18" x2="600" y2="178"></line>
+        <line x1="810" y1="18" x2="810" y2="186"></line>
+        <line x1="1020" y1="18" x2="1020" y2="178"></line>
+        <line x1="1230" y1="18" x2="1230" y2="152"></line>
+        <line x1="1440" y1="18" x2="1440" y2="112"></line>
+      </g>
+    </svg>
+
+    <div class="wrap header-inner">
+      <div class="header-copy">
+        <span class="eyebrow">{hostHeader.eyebrow}</span>
+        <h1>{hostHeader.title}</h1>
+        <p class="lede">{hostHeader.lede}</p>
+      </div>
+
+      <dl class="glance">
+        {
+          hostHeader.glance.map((row) => (
+            <div class="glance-row">
+              <dt>{row.term}</dt>
+              <dd>{row.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. What we bring, what you provide, Presidio Green -->
+  <section class="section accent-green">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The split</span>
+        <h2>What we bring, and what you provide.</h2>
+        <p>
+          The curriculum, the instructors, and the materials are ours. The room
+          and the people who already know your students are yours. There is
+          nothing for your staff to write, prepare, or teach.
+        </p>
+      </div>
+
+      <div class="split">
+        <article class="card card--marked provision">
+          <header class="provision-head">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"></path>
+              <path d="M3 8.5 12 13l9-4.5"></path>
+              <path d="M12 13v7"></path>
+            </svg>
+            <h3 class="card-title">We bring</h3>
+          </header>
+          <ul class="list">
+            {
+              weBring.map((row) => (
+                <li>
+                  <strong>{row.item}.</strong> {row.detail}
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="card card--marked provision">
+          <header class="provision-head">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="1.5"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M8 13h3"></path>
+              <path d="M13 13h3"></path>
+              <path d="M8 16.5h3"></path>
+              <path d="M13 16.5h3"></path>
+            </svg>
+            <h3 class="card-title">You provide</h3>
+          </header>
+          <ul class="list">
+            {
+              youProvide.map((row) => (
+                <li>
+                  <strong>{row.item}.</strong> {row.detail}
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Scheduling, Presidio Green -->
+  <section class="section section--sand accent-green">
+    <div class="wrap">
+      <div class="schedule-top">
+        <div class="section-head schedule-head">
+          <span class="eyebrow">Scheduling</span>
+          <h2>Three sessions across three days, one cohort at a time.</h2>
+          <p>
+            We fit your bell schedule or your program hours rather than the
+            other way round. If your blocks are shorter, we run the same three
+            days across more sittings.
+          </p>
+        </div>
+        <p class="schedule-note muted">
+          Six to twelve hours in total, start to finish.
+        </p>
+      </div>
+
+      <ol class="tiles tiles--3 sessions">
+        {
+          sessions.map((session) => (
+            <li class="tile session">
+              <span class="eyebrow">{session.day}</span>
+              <p class="session-length display">{session.length}</p>
+              <h3 class="card-title">{session.title}</h3>
+              <p class="session-detail">{session.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="source schedule-source">
+        Timings from the Day 1 instructor run sheet, version 1, August 2026.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Before the first session, Presidio Green -->
+  <section class="section section--raised accent-green">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Before the first session</span>
+        <h2>Four questions we ask, published so nothing is a surprise.</h2>
+        <p>
+          Your site contact answers these before we arrive. They are on the
+          instructor run sheet, so every instructor asks the same four.
+        </p>
+      </div>
+
+      <div class="before">
+        <ol class="tiles tiles--2 questions">
+          {
+            siteQuestions.map((question, index) => (
+              <li class="tile question">
+                <span class="question-no display">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p class="question-text">{question}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <aside class="before-side">
+          <h3 class="card-title">We check the room ourselves</h3>
+          <ul class="list">
+            {deviceChecks.map((check) => <li>{check}</li>)}
+          </ul>
+          <div class="callout">
+            <span class="callout-label">Your policy governs</span>
+            <p>
+              Your own AI policy is read aloud on day one and written on the
+              board before anything else happens. Where it is stricter than
+              ours, it governs.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. It works on shared devices, Presidio Green -->
+  <section class="section accent-green">
+    <div class="wrap shared">
+      <div class="shared-copy">
+        <span class="eyebrow">Devices</span>
+        <h2>It works on shared devices.</h2>
+        <p class="lede">
+          Nothing in the course assumes prior exposure to AI, a computer at
+          home, or an interest in engineering. A group around one laptop runs
+          the same build as a group with four.
+        </p>
+        <p class="measure">
+          Instructors are told to watch for the table where one student has
+          taken over, and to call the driver switch early when they see it. No
+          student sits watching.
+        </p>
+      </div>
+
+      <div class="card card--marked shared-card">
+        <header class="provision-head">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 12a8 8 0 1 1-2.6-5.9"></path>
+            <path d="M20 4v4h-4"></path>
+          </svg>
+          <h3 class="card-title">How a group runs one device</h3>
+        </header>
+        <ul class="list">
+          {
+            sharedDeviceRules.map((rule) => (
+              <li>
+                <strong>{rule.item}.</strong> {rule.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Every ambition, Presidio Green -->
+  <section class="section section--sand accent-green">
+    <div class="wrap">
+      <div class="section-head ambition-head">
+        <span class="eyebrow">Projects</span>
+        <h2>The course fits a student who wants to</h2>
+      </div>
+
+      <ul class="tiles tiles--4 ambitions">
+        {
+          ambitions.map((ambition) => (
+            <li class="tile ambition">
+              <svg
+                class="ambition-leaf"
+                width="22"
+                height="14"
+                viewBox="0 0 22 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M1 13C6 13 9 9 11 1c2 8 5 12 10 12" />
+              </svg>
+              <p class="ambition-text display">{ambition}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="ambition-foot">
+        <p class="measure">
+          Students choose their own projects, so a card can say a training plan,
+          a menu, a guide for someone a year behind them, or a page for a
+          business down the street. A project does not have to be a website, an
+          app, or anything to do with computers, and solo projects are allowed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. What students leave with, Presidio Green -->
+  <section class="section section--raised accent-green">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Outcomes</span>
+        <h2>What students leave with.</h2>
+        <p>
+          Six things, all of them made by the student. Nothing is graded, and no
+          student's work has to be finished.
+        </p>
+      </div>
+
+      <ul class="grid grid--3 takeaways">
+        {
+          takeaways.map((row, index) => (
+            <li class="takeaway">
+              <span class="takeaway-no display">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="card-title takeaway-title">{row.item}</h3>
+              <p class="takeaway-detail">{row.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Questions your district will ask, Presidio Green -->
+  <section class="section accent-green">
+    <div class="wrap district">
+      <div class="district-copy">
+        <span class="eyebrow">For your district</span>
+        <h2>Questions your district will ask.</h2>
+        <p class="measure">
+          We do not answer these here, because the person who needs them is
+          rarely the person reading this page. They are all on one page you can
+          forward to a principal, a site council, or district staff.
+        </p>
+        <ul class="list district-list">
+          {
+            districtQuestions.map((row) => (
+              <li>
+                <strong>{row.item}.</strong> {row.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <a class="doc" href={href("safeguards")}>
+        <svg
+          class="doc-icon"
+          width="34"
+          height="42"
+          viewBox="0 0 34 42"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M1 1h20l12 12v28H1z"></path>
+          <path d="M21 1v12h12"></path>
+          <path d="M8 21h18M8 27h18M8 33h11"></path>
+        </svg>
+        <span class="doc-body">
+          <span class="doc-label">One page to forward</span>
+          <span class="doc-title display">Integrity, privacy, and cost</span>
+          <span class="doc-meta">
+            Answers the four questions above, written for a school audience.
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 9. Request a session, Bridge Red -->
+  <section class="section section--inverse accent-red">
+    <div class="wrap request">
+      <div class="request-copy">
+        <span class="eyebrow">Request a session</span>
+        <h2>Tell us about your program.</h2>
+        <p class="request-lede">
+          Send us your program or school name, your neighbourhood, roughly how
+          many students, and which months work. We reply with two or three date
+          options and a short call to confirm the room, the devices, and your
+          site contact.
+        </p>
+        <div class="actions">
+          <a class="btn" href={requestMailto}>Request a session</a>
+          <a class="request-email" href={`mailto:${org.contactEmail}`}>
+            {org.contactEmail}
+          </a>
+        </div>
+      </div>
+
+      <ul class="request-fields">
+        {requestFields.map((field) => <li>{field}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---- 1. header ---- */
+  .header {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-inverse);
+    color: var(--ink-on-inverse);
+    padding: clamp(56px, 7vw, 88px) var(--gutter) clamp(48px, 6vw, 72px);
+  }
+
+  .header-cables {
+    position: absolute;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 220px;
+    color: var(--accent-on-inverse);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: end;
+  }
+
+  .header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .header h1 {
+    color: var(--ink-on-inverse);
+    max-width: 16ch;
+  }
+
+  .header .lede {
+    color: var(--ink-muted-on-inverse);
+  }
+
+  .glance {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line-on-inverse);
+  }
+
+  .glance-row {
+    display: grid;
+    grid-template-columns: 9.5ch minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line-on-inverse);
+  }
+
+  .glance dt {
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--accent-on-inverse);
+    line-height: 1.6;
+  }
+
+  .glance dd {
+    margin: 0;
+    font-size: var(--t-15);
+    line-height: 1.55;
+    color: var(--ink-muted-on-inverse);
+  }
+
+  @media (max-width: 900px) {
+    .header-inner {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* ---- 2. split ---- */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .provision {
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .provision-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--accent);
+  }
+
+  .provision .list > li,
+  .shared-card .list > li,
+  .district-list > li {
+    font-size: var(--t-15);
+  }
+
+  .provision .list > li strong,
+  .shared-card .list > li strong,
+  .district-list > li strong {
+    color: var(--ink-strong);
+  }
+
+  @media (max-width: 860px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- 3. scheduling ---- */
+  .schedule-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .schedule-head {
+    margin-bottom: var(--space-5);
+    flex: 1 1 34ch;
+  }
+
+  .schedule-note {
+    margin-bottom: var(--space-6);
+    font-size: var(--t-18);
+    max-width: 22ch;
+    text-align: right;
+  }
+
+  .sessions {
+    list-style: none;
+    align-items: stretch;
+  }
+
+  .session {
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5) var(--space-7);
+  }
+
+  .session-length {
+    font-size: var(--t-24);
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .session-detail {
+    font-size: var(--t-15);
+    line-height: 1.6;
+  }
+
+  .schedule-source {
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 700px) {
+    .schedule-note {
+      text-align: left;
+      margin-bottom: var(--space-5);
+    }
+  }
+
+  /* ---- 4. before the first session ---- */
+  .before {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .questions {
+    list-style: none;
+  }
+
+  .question {
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5);
+    background: var(--surface-page);
+  }
+
+  .question-no {
+    font-size: var(--t-24);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .question-text {
+    font-size: var(--t-16);
+    line-height: 1.55;
+    color: var(--ink-strong);
+    font-weight: 600;
+  }
+
+  .before-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .before-side .list > li {
+    font-size: var(--t-15);
+  }
+
+  @media (max-width: 900px) {
+    .before {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- 5. shared devices ---- */
+  .shared {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: start;
+  }
+
+  .shared-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .shared-card {
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  @media (max-width: 900px) {
+    .shared {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- 6. ambitions ---- */
+  .ambition-head {
+    margin-bottom: var(--space-6);
+  }
+
+  .ambitions {
+    list-style: none;
+  }
+
+  .ambition {
+    gap: var(--space-4);
+    padding: var(--space-7) var(--space-5);
+    justify-content: flex-end;
+    min-height: 168px;
+  }
+
+  .ambition-leaf {
+    color: var(--accent);
+  }
+
+  .ambition-text {
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  .ambition-foot {
+    margin-top: var(--space-6);
+  }
+
+  /* ---- 7. takeaways ---- */
+  .takeaways {
+    list-style: none;
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .takeaway {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--accent);
+  }
+
+  .takeaway-no {
+    font-size: var(--t-14);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: var(--eyebrow-tracking);
+    color: var(--ink-primary);
+  }
+
+  .takeaway-title {
+    font-size: var(--t-20);
+  }
+
+  .takeaway-detail {
+    font-size: var(--t-15);
+    line-height: 1.6;
+  }
+
+  /* ---- 8. district ---- */
+  .district {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: start;
+  }
+
+  .district-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .district-list {
+    margin-top: var(--space-2);
+  }
+
+  .doc {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-6);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .doc:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    border-left-color: var(--accent);
+  }
+
+  .doc-icon {
+    flex: none;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+
+  .doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .doc-label {
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .doc-title {
+    font-size: var(--t-display-xs);
+    color: var(--ink-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+  }
+
+  .doc:hover .doc-title {
+    text-decoration-color: var(--accent);
+  }
+
+  .doc-meta {
+    font-size: var(--t-15);
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 900px) {
+    .district {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- 9. request ---- */
+  .request {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: start;
+  }
+
+  .request-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .request-lede {
+    font-size: var(--t-18);
+    line-height: 1.6;
+    color: var(--ink-muted-on-inverse);
+    max-width: var(--measure-tight);
+  }
+
+  .request .actions {
+    margin-top: var(--space-2);
+  }
+
+  .request-email {
+    font-size: var(--t-15);
+    color: var(--ink-on-inverse);
+    border-bottom: 1px solid var(--line-on-inverse);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .request-email:hover {
+    border-bottom-color: var(--ink-on-inverse);
+  }
+
+  .request-fields {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line-on-inverse);
+  }
+
+  .request-fields > li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line-on-inverse);
+    font-size: var(--t-15);
+    color: var(--ink-muted-on-inverse);
+  }
+
+  @media (max-width: 900px) {
+    .request {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

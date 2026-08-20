@@ -1,307 +1,693 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import SectionHead from '@/components/SectionHead.astro';
-import { org, gapStats, audiences } from '@/data/compact';
-import { href } from '@/lib/url';
+import Base from "@/layouts/Base.astro";
+import SourceLine from "@/components/SourceLine.astro";
+import { org } from "@/data/compact";
+import {
+  audiences,
+  caseStats,
+  densitySource,
+  organisers,
+  pillars,
+  practices,
+} from "@/data/about";
+import { href } from "@/lib/url";
+
+/**
+ * About the Compact.
+ *
+ * Owning accent is Bridge Red. Sections 4, 5, and 6 hand the band to Presidio
+ * Green and carry no red at all, which is why their links are styled off
+ * --accent rather than the globally red .link.
+ */
+
+const DOT_COLUMNS = 18;
+const DOT_ROWS = 11;
+const dots = Array.from({ length: DOT_COLUMNS * DOT_ROWS }, (_, i) => ({
+  x: 8 + (i % DOT_COLUMNS) * 13,
+  y: 8 + Math.floor(i / DOT_COLUMNS) * 13,
+  lit: i % 17 === 3,
+}));
 ---
 
 <Base
-  title="About"
-  description={org.positioning}
+  title="About the Compact"
+  description="Why the Compact exists, what member companies agree to, how the course is taught, and who each part of it is written for."
 >
-  <PageHeader
-    label="About"
-    title="San Francisco is the first chapter."
-    lede={org.positioning}
-  />
-
-  <section class="section">
-    <SectionHead label="Mission" title={org.mission} />
-
-    <div class="prose">
-      <p>
-        More than 2,700 AI companies are headquartered in San Francisco, a city seven miles across.
-        The people who will shape the next decade of this technology are already here, in offices a
-        few blocks from the classrooms where students are learning to use it on their own.
-      </p>
-      <p>
-        The Compact closes that distance. Practitioners spend three days in a classroom, students
-        build something they chose themselves, and everybody leaves able to say what they made and
-        how they made it. The density of the industry inside one small city is what makes a
-        collective commitment reasonable to ask for.
-      </p>
+  {/* 1. Mission, Bridge Red */}
+  <section class="section section--inverse accent-red mission">
+    <div class="wrap mission-grid">
+      <div class="mission-lead">
+        <span class="eyebrow">About</span>
+        <h1>{org.mission}</h1>
+      </div>
+      <div class="mission-body">
+        <p>
+          The San Francisco Compact is an agreement between the companies
+          building AI and the city's public schools.
+        </p>
+        <p>
+          Member companies send practitioners into classrooms for a three day
+          course where students build something of their own, and learn to work
+          with AI while doing it.
+        </p>
+        <p class="mission-chapter">San Francisco is the first chapter.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section section--inverse">
-    <SectionHead
-      label="The measurable gap"
-      title="Two trajectories, one city."
-      copy="Public capacity and private growth in San Francisco are not moving at commensurate rates. Every figure below carries a source."
-    />
-
-    <div class="gap-grid">
-      {
-        gapStats.map((s) => (
-          <article class="gap">
-            <div class="g-cat">{s.category}</div>
-            <div class="g-num display">{s.value}</div>
-            <p class="g-copy">{s.copy}</p>
-            <p class="g-src">
-              Source:{' '}
-              <a href={s.source.url} target="_blank" rel="noopener">{s.source.label}</a>.
-            </p>
-          </article>
-        ))
-      }
-    </div>
-
-    <p class="gap-note">
-      The industry producing that growth is the one best positioned to make sure the city's students
-      can take part in it, which is what a compact is for.
-    </p>
-  </section>
-
-  <section class="section">
-    <SectionHead
-      label="How we teach"
-      title="Five commitments that shape every session."
-    />
-
-    <div class="tiles tiles--5">
-      <article class="pillar">
-        <h3>Build before theory</h3>
-        <p>
-          Day one opens with a thirty minute group build using AI, before any lecture. It is not
-          meant to be finished.
+  {/* 2. The opportunity, Bridge Red */}
+  <section class="section accent-red opportunity">
+    <div class="wrap opportunity-grid">
+      <div class="opportunity-figure">
+        <span class="eyebrow">The opportunity</span>
+        <p class="density-value display">2,700+</p>
+        <p class="density-copy">
+          AI companies are headquartered in San Francisco, a city seven miles
+          across.
         </p>
-      </article>
-      <article class="pillar">
-        <h3>Nothing to sell</h3>
-        <p>
-          The Compact does not tell students whether AI is good or bad, and does not steer anyone
-          toward a career in technology.
-        </p>
-      </article>
-      <article class="pillar">
-        <h3>Open to every background</h3>
-        <p>
-          Nothing assumes prior exposure to AI, a computer at home, or an interest in engineering.
-        </p>
-      </article>
-      <article class="pillar">
-        <h3>Practitioners circulate</h3>
-        <p>
-          Most of day two is build time, with instructors moving between groups to unblock them
-          rather than fix things for them.
-        </p>
-      </article>
-      <article class="pillar">
-        <h3>Students present</h3>
-        <p>
-          Day three is students explaining what they made, how they made it, and what they would
-          build next.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section section--flush-top">
-    <SectionHead
-      label="Who this has to work for"
-      title="Four audiences, one course."
-    />
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Audience</th>
-            <th scope="col">What we owe them</th>
-          </tr>
-        </thead>
-        <tbody>
+        <SourceLine sources={densitySource} />
+        <svg
+          class="density-field"
+          viewBox="0 0 242 150"
+          role="presentation"
+          aria-hidden="true"
+        >
           {
-            audiences.map((a) => (
-              <tr>
-                <th scope="row">{a.who}</th>
-                <td>{a.need}</td>
-              </tr>
+            dots.map((dot) => (
+              <circle
+                cx={dot.x}
+                cy={dot.y}
+                r={dot.lit ? 3.4 : 2.2}
+                fill={dot.lit ? "var(--c-red)" : "var(--c-sand)"}
+              />
             ))
           }
-        </tbody>
-      </table>
-    </div>
+        </svg>
+      </div>
 
-    <div class="about-cta">
-      <a href={href('join')} class="btn">Join as a member company</a>
-      <a href={href('course')} class="link-arrow">See the course &rarr;</a>
+      <div class="opportunity-copy">
+        <h2>The distance is short, and the Compact closes it.</h2>
+        <p>
+          Students in the city's public schools do not have equal access to the
+          fluency those companies run on. The people who will shape the next
+          decade of AI are already here, in classrooms a few blocks from where
+          it is being built, and the industry has both the proximity and the
+          means to reach them.
+        </p>
+        <p>
+          The claim rests on density rather than on two or three famous names.
+          A few thousand companies inside one small city is what makes a
+          collective commitment reasonable to ask for, and what makes a
+          practitioner in a classroom a short trip instead of a programme.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. The case, Bridge Red */}
+  <section class="section section--inverse accent-red case">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The case</span>
+        <h2>
+          San Francisco's private AI economy and its public schools are on
+          different trajectories, and the gap is measurable.
+        </h2>
+      </div>
+
+      <div class="case-grid">
+        {
+          caseStats.map((stat) => (
+            <article class="case-cell">
+              <p class="stat-value">{stat.value}</p>
+              <p class="case-label">{stat.label}</p>
+              <p class="stat-copy">{stat.copy}</p>
+              <SourceLine sources={stat.sources} />
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="case-close">
+        Public capacity and private growth are moving at different rates. The
+        industry producing that growth is the one best positioned to make sure
+        the city's students can take part in it, which is what a compact is for.
+      </p>
+    </div>
+  </section>
+
+  {/* 4. What we hold to, Presidio Green */}
+  <section class="section accent-green pillars">
+    <div class="wrap pillars-grid">
+      <div class="pillars-head">
+        <span class="eyebrow">What we hold to</span>
+        <h2>Four commitments the course is built on.</h2>
+        <p class="muted pillars-note">
+          These hold whichever company staffs the room.
+        </p>
+      </div>
+
+      <div class="pillars-cards">
+        {
+          pillars.map((pillar) => (
+            <article class="card card--marked">
+              <h3 class="card-title">{pillar.title}</h3>
+              <p>{pillar.copy}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 5. How we teach, Presidio Green */}
+  <section class="section section--sand accent-green teaching">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How we teach</span>
+        <h2>Five decisions that shape every room.</h2>
+      </div>
+
+      <div class="teaching-grid">
+        {
+          practices.map((practice, index) => (
+            <article class="teaching-cell">
+              <span class="teaching-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="card-title">{practice.title}</h3>
+              <p>{practice.copy}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Who the site is for, Presidio Green */}
+  <section class="section section--raised accent-green audiences">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who the site is for</span>
+        <h2>Four readers, and what each is owed.</h2>
+      </div>
+
+      <div class="table-scroll">
+        <table class="table">
+          <caption>
+            Every row links to the page that does the work, so this page states
+            it once.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Reader</th>
+              <th scope="col">What the site owes them</th>
+              <th scope="col">Where to go</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              audiences.map((audience) => (
+                <tr>
+                  <th scope="row">{audience.who}</th>
+                  <td>{audience.owed}</td>
+                  <td>
+                    <a class="glink" href={href(audience.path)}>
+                      {audience.linkLabel}
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* 7. Who runs it, no accent */}
+  <section class="section runs">
+    <div class="wrap runs-grid">
+      <div class="runs-head">
+        <span class="eyebrow eyebrow--muted">Who runs it</span>
+        <h2>The first chapter is organised by two people.</h2>
+      </div>
+
+      <div class="runs-body">
+        <ul class="runs-list">
+          {
+            organisers.map((organiser) => (
+              <li class="runs-person">
+                <span class="runs-name">{organiser.name}</span>
+                <span class="runs-role">{organiser.role}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="runs-notes">
+          <p>
+            The material grows from what happens in real rooms. Instructors send
+            back what they saw, and the course changes before the next session.
+          </p>
+          <p>
+            Every figure on this site is listed on the{" "}
+            <a class="qlink" href={href("sources")}>sources page</a> with where
+            it came from.
+          </p>
+          <p class="runs-contact">
+            Write to{" "}
+            <a class="qlink" href={`mailto:${org.contactEmail}`}>
+              {org.contactEmail}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 8. Closing call to action, Bridge Red */}
+  <section class="section section--inverse accent-red closing">
+    <div class="wrap closing-grid">
+      <div class="closing-copy">
+        <span class="eyebrow">Take part</span>
+        <h2>Send practitioners into a classroom for three days.</h2>
+      </div>
+      <div class="closing-actions">
+        <a class="btn" href={href("join")}>Join as a member company</a>
+        <div class="closing-links">
+          <a class="link" href={href("host")}>
+            Bring the course to your program
+          </a>
+          <a class="link" href={href("safeguards")}>
+            Integrity, privacy, and cost
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .prose p {
-    font-size: var(--t-17);
-    margin: 0 0 18px;
-  }
-  .prose p:last-child {
-    margin-bottom: 0;
+  /* ---- 1. mission ---- */
+  .mission {
+    padding-top: clamp(56px, 7vw, 96px);
+    border-bottom: 1px solid var(--line-on-inverse);
   }
 
-  .gap-grid {
+  .mission-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+
+  .mission-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .mission-lead h1 {
+    max-width: 16ch;
+  }
+
+  .mission-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+    color: var(--ink-muted-on-inverse);
+    font-size: var(--t-18);
+    border-left: 1px solid var(--line-on-inverse);
+    padding-left: clamp(20px, 3vw, 40px);
+  }
+
+  .mission-chapter {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    letter-spacing: var(--display-tracking);
+    font-size: var(--t-display-xs);
+    line-height: 1.3;
+    color: var(--ink-on-inverse);
+  }
+
+  /* ---- 2. the opportunity ---- */
+  .opportunity-grid {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  .opportunity-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .density-value {
+    font-size: var(--t-stat-lg);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    margin-top: var(--space-2);
+  }
+
+  .density-copy {
+    font-size: var(--t-18);
+    line-height: 1.5;
+    max-width: 24ch;
+    color: var(--ink-strong);
+  }
+
+  .density-field {
+    width: 100%;
+    height: auto;
+    margin-top: var(--space-4);
+  }
+
+  .opportunity-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+  }
+
+  .opportunity-copy h2 {
+    max-width: 18ch;
+    margin-bottom: var(--space-2);
+  }
+
+  /* ---- 3. the case ---- */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1px;
     background: var(--line-on-inverse);
     border: 1px solid var(--line-on-inverse);
     border-radius: var(--radius);
     overflow: hidden;
   }
-  @media (max-width: 900px) {
-    .gap-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 560px) {
-    .gap-grid {
-      grid-template-columns: 1fr;
-    }
-  }
 
-  .gap {
-    background: var(--surface-inverse);
-    padding: 26px 24px;
+  .case-cell {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    transition: background 0.2s ease;
-  }
-  .gap:hover {
-    background: #1b2126;
-  }
-
-  .g-cat {
-    font-size: var(--t-10);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint-on-inverse);
-    font-weight: 700;
-  }
-
-  .g-num {
-    font-size: clamp(30px, 3.4vw, 40px);
-    line-height: 1;
-    color: var(--ink-on-inverse);
-  }
-
-  .g-copy {
-    font-size: var(--t-13);
-    line-height: 1.55;
-    color: var(--ink-muted-on-inverse);
-    margin: 0;
-  }
-
-  .g-src {
-    font-size: var(--t-12);
-    color: var(--ink-faint-on-inverse);
-    margin: auto 0 0;
-    padding-top: 8px;
-  }
-  .g-src a {
-    color: #c9d0ce;
-    border-bottom: 1px solid rgba(201, 208, 206, 0.4);
-  }
-  .g-src a:hover {
-    border-bottom-color: #c9d0ce;
-  }
-
-  .gap-note {
-    margin: 24px 0 0;
-    font-size: var(--t-17);
-    line-height: 1.6;
-    color: #d3d8d6;
-    max-width: 62ch;
-  }
-
-  .pillar {
-    background: var(--surface-raised);
-    padding: 26px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 3px solid var(--accent-secondary);
-  }
-  .pillar h3 {
-    font-size: var(--t-15);
-    margin: 0;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  .pillar p {
-    font-size: var(--t-13);
-    line-height: 1.55;
-    opacity: 0.78;
-    margin: 0;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface-raised);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 560px;
-  }
-
-  thead th {
+    gap: var(--space-3);
     background: var(--surface-inverse);
-    color: var(--ink-on-inverse);
-    text-align: left;
+    padding: clamp(24px, 3vw, 40px);
+    grid-column: span 5;
+  }
+
+  .case-cell:nth-child(1),
+  .case-cell:nth-child(4) {
+    grid-column: span 7;
+  }
+
+  .case-label {
+    font-family: var(--font-body);
+    font-weight: 700;
     font-size: var(--t-11);
-    letter-spacing: 0.14em;
+    letter-spacing: var(--eyebrow-tracking);
     text-transform: uppercase;
-    padding: 14px 20px;
-    font-weight: 700;
+    color: var(--accent-on-inverse);
   }
 
-  tbody th {
-    text-align: left;
-    font-weight: 600;
-    font-size: var(--t-15);
-    padding: 18px 20px;
-    width: 38%;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
+  .case-close {
+    margin-top: var(--space-7);
+    max-width: 62ch;
+    font-size: var(--t-18);
+    color: var(--ink-muted-on-inverse);
   }
 
-  tbody td {
-    font-size: var(--t-14);
-    line-height: 1.6;
-    padding: 18px 20px;
-    opacity: 0.82;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
+  /* ---- 4. what we hold to ---- */
+  .pillars-grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 60px);
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: start;
   }
 
-  tbody tr:last-child th,
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .about-cta {
+  .pillars-head {
     display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: 32px;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-6));
   }
-  .about-cta .link-arrow {
+
+  .pillars-note {
+    font-size: var(--t-18);
+    max-width: 26ch;
+  }
+
+  .pillars-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .pillars-cards .card:nth-child(even) {
+    margin-top: var(--space-6);
+  }
+
+  /* ---- 5. how we teach ---- */
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-on-sand);
+    border: 1px solid var(--line-on-sand);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .teaching-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background: var(--surface-raised);
+    padding: clamp(24px, 3vw, 36px);
+    grid-column: span 2;
+  }
+
+  .teaching-cell:nth-child(1),
+  .teaching-cell:nth-child(2) {
+    grid-column: span 3;
+  }
+
+  .teaching-index {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
     color: var(--accent);
+  }
+
+  .teaching-cell p {
+    font-size: var(--t-15);
+  }
+
+  /* ---- 6. who the site is for ---- */
+  .glink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  .glink:hover {
+    border-bottom-color: currentColor;
+  }
+
+  /* ---- 7. who runs it ---- */
+  .runs-grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 60px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .runs-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .runs-head h2 {
+    max-width: 16ch;
+  }
+
+  .runs-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .runs-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .runs-person {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .runs-name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    letter-spacing: var(--display-tracking);
+    font-size: var(--t-display-xs);
+    color: var(--ink-strong);
+  }
+
+  .runs-role {
+    font-size: var(--t-18);
+    color: var(--ink-muted);
+  }
+
+  .runs-notes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .runs-contact {
+    font-size: var(--t-18);
+  }
+
+  .qlink {
+    color: var(--ink-strong);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.15s ease;
+  }
+  .qlink:hover {
+    border-bottom-color: var(--ink-strong);
+  }
+
+  /* ---- 8. closing ---- */
+  .closing-grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 60px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+  }
+
+  .closing-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .closing-copy h2 {
+    max-width: 18ch;
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .closing-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .closing-links .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--t-15);
+    font-weight: 600;
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1000px) {
+    .mission-grid,
+    .opportunity-grid,
+    .pillars-grid,
+    .runs-grid,
+    .closing-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mission-body {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--line-on-inverse);
+      padding-top: var(--space-5);
+    }
+
+    .opportunity-copy {
+      padding-top: 0;
+    }
+
+    .pillars-head {
+      position: static;
+    }
+
+    .case-cell,
+    .case-cell:nth-child(1),
+    .case-cell:nth-child(4) {
+      grid-column: span 6;
+    }
+
+    .teaching-cell,
+    .teaching-cell:nth-child(1),
+    .teaching-cell:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    .teaching-cell:nth-child(5) {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .case-cell,
+    .case-cell:nth-child(1),
+    .case-cell:nth-child(4) {
+      grid-column: span 12;
+    }
+
+    .teaching-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .teaching-cell,
+    .teaching-cell:nth-child(1),
+    .teaching-cell:nth-child(2),
+    .teaching-cell:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .pillars-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pillars-cards .card:nth-child(even) {
+      margin-top: 0;
+    }
+
+    .runs-person {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+    }
   }
 </style>

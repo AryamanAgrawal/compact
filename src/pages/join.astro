@@ -1,256 +1,906 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import SectionHead from '@/components/SectionHead.astro';
-import { commitments, audiences, org } from '@/data/compact';
-import { href } from '@/lib/url';
+import Base from "@/layouts/Base.astro";
+import SourceLine from "@/components/SourceLine.astro";
+import { href } from "@/lib/url";
+import { org } from "@/data/compact";
+import {
+  commitment,
+  inTheRoom,
+  memberCompanies,
+  notDoing,
+  ownExampleBeats,
+  ownExampleSubjects,
+  posture,
+  signupMail,
+  signupSteps,
+  thesis,
+} from "@/data/join";
+
+const mailto = `mailto:${org.contactEmail}?subject=${encodeURIComponent(
+  signupMail.subject,
+)}&body=${encodeURIComponent(signupMail.body)}`;
+
+const glance = [
+  { value: "2 to 4", label: "Practitioners per cohort" },
+  { value: "6 to 12", label: "Hours per instructor" },
+  { value: "3 days", label: "In one school, start to finish" },
+];
 ---
 
 <Base
-  title="Join as a company"
-  description="Member companies send practitioners into a classroom for three days. No curriculum work falls on the school."
+  title="For companies"
+  description="Member companies send practitioners into San Francisco public school classrooms for three days. The commitment is two to four people and six to twelve hours each."
 >
-  <PageHeader
-    label="Join as a company"
-    title="Send your practitioners into a classroom."
-    lede="Member companies commit hours and people, not a curriculum. The course drops into an existing school or after school program, and everything students need is in the room."
-  />
+  <!-- 1. Page header. Bridge Red is the only accent in this section. -->
+  <section class="header accent-red">
+    <svg
+      class="header-cable"
+      viewBox="0 0 1600 260"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M 0 24 H 1600" stroke="currentColor" stroke-width="1"></path>
+      <path
+        d="M -80 56 Q 800 360 1680 56"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"></path>
+      <g stroke="currentColor" stroke-width="1">
+        <line x1="180" y1="24" x2="180" y2="128"></line>
+        <line x1="400" y1="24" x2="400" y2="176"></line>
+        <line x1="620" y1="24" x2="620" y2="204"></line>
+        <line x1="840" y1="24" x2="840" y2="212"></line>
+        <line x1="1060" y1="24" x2="1060" y2="204"></line>
+        <line x1="1280" y1="24" x2="1280" y2="176"></line>
+        <line x1="1500" y1="24" x2="1500" y2="128"></line>
+      </g>
+    </svg>
 
-  <section class="section">
-    <SectionHead
-      label="What a member company commits"
-      title="Three things, and none of them is money for materials."
-      copy="The commitment is stated in hours and people so a company can say yes or no to something concrete."
-    />
+    <div class="wrap header-grid">
+      <div class="header-copy">
+        <span class="eyebrow">Member companies</span>
+        <h1>Send the people who use these tools every day.</h1>
+        <p class="lede">
+          The Compact is an agreement between the companies building AI and the
+          city's public schools. Member companies supply the people, the Compact
+          supplies the course, and San Francisco is the first chapter.
+        </p>
+      </div>
 
-    <div class="tiles tiles--3">
+      <aside class="glance" aria-label="The commitment at a glance">
+        <span class="glance-label">At a glance</span>
+        <dl class="glance-list">
+          {
+            glance.map((g) => (
+              <div class="glance-row">
+                <dt class="display">{g.value}</dt>
+                <dd>{g.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. The commitment. No accent: the red budget belongs to the header and
+       the one call to action. -->
+  <section class="section section--sand accent-red">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--muted">The commitment</span>
+        <h2>Stated in hours and people, so you can answer it.</h2>
+        <p>
+          Every line below is the whole ask. Nothing in this table is a
+          placeholder for a larger commitment later, and none of it is money for
+          materials.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="table">
+          <caption>
+            One cohort is one school. A company that sends four practitioners can
+            run two cohorts in a term.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Commitment</th>
+              <th scope="col">What it means</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              commitment.map((row) => (
+                <tr>
+                  <th scope="row">{row.item}</th>
+                  <td>{row.detail}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What a practitioner does in the room. Bark Brown on Fog, no accent. -->
+  <section class="section accent-red">
+    <div class="wrap room-grid">
+      <div class="room-head">
+        <span class="eyebrow eyebrow--muted">In the room</span>
+        <h2>What a practitioner actually does.</h2>
+        <p>
+          The course is written so an instructor arrives, reads a run sheet, and
+          teaches. Three things carry the day, and only one of them needs
+          preparation.
+        </p>
+      </div>
+
+      <div class="room-body">
+        <ol class="room-list">
+          {
+            inTheRoom.map((move, i) => (
+              <li class="room-item">
+                <span class="room-no display">{String(i + 1).padStart(2, "0")}</span>
+                <div class="room-text">
+                  <h3 class="card-title">{move.title}</h3>
+                  <p>{move.copy}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="beats">
+          <div class="beats-col">
+            <span class="beats-label">Ninety seconds, four beats</span>
+            <ol class="beats-list">
+              {ownExampleBeats.map((beat) => <li>{beat}</li>)}
+            </ol>
+          </div>
+          <div class="beats-col">
+            <span class="beats-label">Good subjects</span>
+            <ul class="beats-list beats-list--plain">
+              {ownExampleSubjects.map((subject) => <li>{subject}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">The whole point</span>
+          <p>
+            A real example from this week beats anything on a slide. It is the
+            one part of the course that no curriculum can supply, and it is why
+            the people in the room have to be practitioners.
+          </p>
+        </div>
+
+        <a class="quiet-link" href={href("instructors")}>
+          Read the full instructor run sheet before you commit anyone
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 8h11M9.5 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What member companies do not do. Same Fog column, no accent. -->
+  <section class="section section--flush-top accent-red">
+    <div class="wrap">
+      <div class="nots">
+        <div class="nots-head">
+          <span class="eyebrow eyebrow--muted">The four rules</span>
+          <h2>What member companies do not do.</h2>
+          <p>
+            These are in the run sheet, and they are the reason a school lets
+            practitioners through the door in the first place.
+          </p>
+        </div>
+
+        <ul class="nots-list">
+          {
+            notDoing.map((rule) => (
+              <li class="nots-item">
+                <svg
+                  class="nots-mark"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="8"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M5.6 5.6l8.8 8.8"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span>{rule}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <ul class="posture">
+          {posture.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Member companies. Bridge Red. -->
+  <section class="section section--raised accent-red">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Member companies</span>
+        <h2>Who is in.</h2>
+        <p>
+          Wordmarks are set as plain type here, the same size as every other
+          company on the page. Nobody buys a bigger one.
+        </p>
+      </div>
+
       {
-        commitments.map((c) => (
-          <article class="commit">
-            <div class="c-no display">{c.number}</div>
-            <h3>{c.title}</h3>
-            <p>{c.copy}</p>
-          </article>
-        ))
+        memberCompanies.length > 0 ? (
+          <ul class="roster">
+            {memberCompanies.map((company) => (
+              <li class="roster-card">
+                <span class="roster-name display">{company.name}</span>
+                {company.note && <span class="roster-note">{company.note}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="pending">
+            <span class="pending-rule" aria-hidden="true" />
+            <p class="pending-line display">
+              San Francisco is the first chapter, and the founding member
+              companies are being signed now.
+            </p>
+            <p class="pending-copy">
+              The roster appears here as agreements are signed, with every
+              company named and the number of practitioners it sends. Until
+              then this space stays empty rather than carrying logos of
+              companies that have not committed.
+            </p>
+          </div>
+        )
       }
     </div>
   </section>
 
-  <section class="section section--inverse">
-    <SectionHead
-      label="What instructors do not do"
-      title="This is not a recruiting event."
-      copy="The rules below are in the instructor run sheet, and they are the reason schools let practitioners into the room."
-    />
+  <!-- 6. Why a compact. Bridge Red. -->
+  <section class="section accent-red">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why a compact</span>
+        <h2>Three numbers about this city.</h2>
+        <p>
+          These sit on the member and funder side of the conversation rather
+          than in front of students. Each one carries its source.
+        </p>
+      </div>
 
-    <ul class="nots">
-      <li>No pitching your company, your product, or your industry.</li>
-      <li>No advice on what a student should study or where they should work.</li>
-      <li>No branded material of any kind in the room.</li>
-      <li>No position taken on whether AI is good or bad. Students reach their own conclusions.</li>
-      <li>Nothing implying that not knowing this puts anyone behind.</li>
-    </ul>
+      <div class="thesis">
+        {
+          thesis.map((stat) => (
+            <article class="thesis-cell">
+              <div class="stat">
+                <span class="stat-value">{stat.value}</span>
+                <p class="stat-copy">{stat.copy}</p>
+                <SourceLine sources={stat.source} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="thesis-close">
+        <p class="display">
+          The industry producing that growth is the one best positioned to make
+          sure the city's students can take part in it, which is what a compact
+          is for.
+        </p>
+        <a class="link-arrow" href={href("about")}>
+          Read the full case
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 8h11M9.5 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <section class="section">
-    <SectionHead
-      label="Who this has to work for"
-      title="Four audiences, one course."
-      copy="Every decision about the course and this site answers one of the four below."
-    />
+  <!-- 7. Sign up. Deep Bark band carrying the one Bridge Red button. -->
+  <section class="section section--inverse accent-red" id="sign-up">
+    <div class="wrap signup">
+      <div class="signup-copy">
+        <span class="eyebrow">Sign up</span>
+        <h2>Put two people and a month on the table.</h2>
+        <p class="muted">
+          The message below is already written. Fill in four lines, send it, and
+          somebody replies with dates.
+        </p>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Audience</th>
-            <th scope="col">What we owe them</th>
-          </tr>
-        </thead>
-        <tbody>
+        <a class="btn" href={mailto}>Send your commitment</a>
+
+        <a class="link-arrow" href={href("host")}>
+          You run a program instead? Bring the course to your students
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 8h11M9.5 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="signup-side">
+        <div class="panel-sand">
+          <span class="panel-sand-label">What the message asks for</span>
+          <ul class="panel-sand-list">
+            {signupMail.fields.map((field) => <li>{field}</li>)}
+          </ul>
+        </div>
+
+        <ol class="steps">
           {
-            audiences.map((a) => (
-              <tr>
-                <th scope="row">{a.who}</th>
-                <td>{a.need}</td>
-              </tr>
+            signupSteps.map((step, i) => (
+              <li class="step">
+                <span class="step-no display">{i + 1}</span>
+                <div>
+                  <h3 class="step-title">{step.title}</h3>
+                  <p>{step.copy}</p>
+                </div>
+              </li>
             ))
           }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section section--flush-top">
-    <div class="cta-band">
-      <div>
-        <h2 class="display">The term for participating companies is open.</h2>
-        <p>Talk with us before it settles. San Francisco is the first chapter.</p>
+        </ol>
       </div>
-      <a href={`mailto:${org.contactEmail}`} class="btn">Start a conversation</a>
     </div>
   </section>
-
-  <p class="foot-note">
-    Reading the course first is the fastest way to understand the commitment.
-    <a href={href('course')}>See the three day outline</a>.
-  </p>
 </Base>
 
 <style>
-  .commit {
-    background: var(--surface-raised);
-    padding: 30px 26px;
+  /* ---- 1. header ---- */
+  .header {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-inverse);
+    color: var(--ink-on-inverse);
+    padding: clamp(56px, 7vw, 88px) var(--gutter) clamp(52px, 6.5vw, 76px);
+  }
+
+  .header-cable {
+    position: absolute;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: clamp(180px, 24vw, 260px);
+    color: var(--accent);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .header-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: end;
+  }
+
+  .header-copy {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition:
-      transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-      box-shadow 0.25s ease;
-  }
-  .commit:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(20, 24, 28, 0.12);
-    z-index: 2;
+    gap: var(--space-4);
   }
 
-  .c-no {
-    font-size: var(--t-30);
-    line-height: 1;
-    color: var(--accent);
+  .header .eyebrow {
+    color: var(--accent-on-inverse);
   }
 
-  .commit h3 {
-    font-size: var(--t-20);
-    margin: 0;
+  .header h1 {
+    color: var(--ink-on-inverse);
+    max-width: 17ch;
+  }
+
+  .header .lede {
+    color: var(--ink-muted-on-inverse);
+    max-width: 56ch;
+  }
+
+  .glance {
+    border-top: 2px solid var(--accent-on-inverse);
+    padding-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .glance-label {
     font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ink-faint-on-inverse);
   }
 
-  .commit p {
+  .glance-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .glance-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line-on-inverse);
+  }
+
+  .glance-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .glance-row dt {
+    font-size: var(--t-display-xs);
+    color: var(--ink-on-inverse);
+  }
+
+  .glance-row dd {
+    margin: 0;
     font-size: var(--t-14);
-    line-height: 1.6;
-    opacity: 0.82;
-    margin: 0;
+    color: var(--ink-muted-on-inverse);
   }
 
-  .nots {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* ---- 3. in the room ---- */
+  .room-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .room-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-6));
+  }
+
+  .room-head p {
+    font-size: var(--t-15);
+    color: var(--ink-primary);
+  }
+
+  .room-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .room-list {
+    display: flex;
+    flex-direction: column;
     gap: 1px;
-    background: var(--line-on-inverse);
-    border: 1px solid var(--line-on-inverse);
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
   }
-  @media (max-width: 760px) {
-    .nots {
-      grid-template-columns: 1fr;
-    }
+
+  .room-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    background: var(--surface-raised);
+    padding: var(--space-5);
   }
-  .nots li {
-    background: var(--surface-inverse);
-    padding: 22px 24px;
+
+  .room-no {
+    font-size: var(--t-24);
+    color: var(--c-stone);
+    line-height: 1.1;
+  }
+
+  .room-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .room-text p {
+    font-size: var(--t-15);
+  }
+
+  .beats {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    background: var(--surface-sand);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+
+  .beats-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .beats-label {
+    font-weight: 700;
+    font-size: var(--t-11);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .beats-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: beat;
     font-size: var(--t-15);
     line-height: 1.55;
-    color: #d3d8d6;
+  }
+
+  .beats-list li {
     position: relative;
-    padding-left: 52px;
+    padding-left: 28px;
+    counter-increment: beat;
   }
-  .nots li::before {
-    content: '';
+
+  .beats-list li::before {
+    content: counter(beat);
     position: absolute;
-    left: 24px;
-    top: 30px;
-    width: 14px;
-    height: 1.5px;
-    background: var(--accent-on-inverse);
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface-raised);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 560px;
-  }
-
-  thead th {
-    background: var(--surface-inverse);
-    color: var(--ink-on-inverse);
-    text-align: left;
-    font-size: var(--t-11);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 14px 20px;
+    left: 0;
+    top: 0;
+    font-family: var(--font-body);
     font-weight: 700;
+    font-size: var(--t-12);
+    color: var(--c-bark);
   }
 
-  tbody th {
-    text-align: left;
+  .beats-list--plain li::before {
+    content: "";
+    top: 0.6em;
+    width: 8px;
+    height: 2px;
+    background: var(--c-bark);
+  }
+
+  /* Sections 3 and 4 carry no accent, so this link stays Bark Brown. */
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    min-height: 44px;
     font-weight: 600;
     font-size: var(--t-15);
-    padding: 18px 20px;
-    width: 38%;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
+    color: var(--ink-strong);
+    border-bottom: 1px solid var(--line-strong);
   }
 
-  tbody td {
-    font-size: var(--t-14);
-    line-height: 1.6;
-    padding: 18px 20px;
-    opacity: 0.82;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
+  .quiet-link:hover {
+    border-bottom-color: var(--ink-strong);
   }
 
-  tbody tr:last-child th,
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .cta-band {
+  /* ---- 4. what member companies do not do ---- */
+  .nots {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    flex-wrap: wrap;
-    background: var(--surface-raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: clamp(28px, 4vw, 38px) clamp(24px, 4vw, 40px);
+    flex-direction: column;
+    gap: var(--space-6);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-7);
   }
-  .cta-band h2 {
+
+  .nots-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+
+  .nots-head p {
+    font-size: var(--t-15);
+  }
+
+  .nots-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-5);
+    list-style: none;
+  }
+
+  .nots-item {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--c-bark);
+    font-size: var(--t-15);
+    line-height: 1.55;
+  }
+
+  .nots-mark {
+    flex: none;
+    color: var(--c-bark);
+    margin-top: 2px;
+  }
+
+  .posture {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    list-style: none;
+    max-width: var(--measure);
+    font-size: var(--t-15);
+    color: var(--ink-primary);
+  }
+
+  .posture li {
+    position: relative;
+    padding-left: var(--space-5);
+  }
+
+  .posture li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 2px;
+    background: var(--c-stone);
+  }
+
+  /* ---- 5. roster ---- */
+  .roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .roster-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--surface-sand);
+    border: 1px solid var(--line-on-sand);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    min-height: 120px;
+    justify-content: flex-end;
+  }
+
+  .roster-name {
+    font-size: var(--t-20);
+    color: var(--ink-strong);
+  }
+
+  .roster-note {
+    font-size: var(--t-15);
+    color: var(--ink-primary);
+  }
+
+  .pending {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    background: var(--surface-sand);
+    border-radius: var(--radius);
+    padding: clamp(24px, 4vw, 44px);
+    max-width: 62ch;
+  }
+
+  .pending-rule {
+    display: block;
+    width: 64px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .pending-line {
     font-size: var(--t-display-sm);
-    margin: 0 0 8px;
+    color: var(--ink-strong);
     max-width: 22ch;
   }
-  .cta-band p {
-    font-size: var(--t-14);
-    line-height: 1.6;
-    opacity: 0.8;
-    margin: 0;
+
+  .pending-copy {
+    font-size: var(--t-15);
+    color: var(--ink-primary);
   }
 
-  .foot-note {
-    padding: 0 var(--gutter) var(--section-y);
-    font-size: var(--t-14);
-    color: var(--ink-muted);
-    margin: 0;
+  /* ---- 6. thesis ---- */
+  .thesis {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  .foot-note a {
-    color: var(--accent);
-    border-bottom: 1px solid transparent;
+
+  .thesis-cell {
+    background: var(--surface-page);
+    padding: var(--space-6) var(--space-5) var(--space-6) 0;
   }
-  .foot-note a:hover {
-    border-bottom-color: var(--accent);
+
+  .thesis-cell + .thesis-cell {
+    padding-left: var(--space-5);
+  }
+
+  .thesis-close {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    border-left: 3px solid var(--accent);
+    padding-left: var(--space-5);
+  }
+
+  .thesis-close p {
+    font-size: var(--t-display-xs);
+    color: var(--ink-strong);
+    max-width: 46ch;
+  }
+
+  /* ---- 7. sign up ---- */
+  .signup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .signup-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .signup-copy h2 {
+    max-width: 15ch;
+  }
+
+  .signup-copy .btn {
+    margin-top: var(--space-2);
+  }
+
+  .signup-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line-on-inverse);
+  }
+
+  .step-no {
+    font-size: var(--t-24);
+    color: var(--accent-on-inverse);
+    line-height: 1;
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-optical-sizing: auto;
+    font-size: var(--t-20);
+    letter-spacing: var(--display-tracking);
+    color: var(--ink-on-inverse);
+    margin: 0 0 var(--space-1);
+  }
+
+  .step p {
+    font-size: var(--t-15);
+    color: var(--ink-muted-on-inverse);
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1000px) {
+    .header-grid,
+    .room-grid,
+    .signup,
+    .thesis {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-head {
+      position: static;
+    }
+
+    .thesis {
+      gap: 0;
+      border-bottom: 0;
+    }
+
+    .thesis-cell,
+    .thesis-cell + .thesis-cell {
+      padding: var(--space-5) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glance {
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .beats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
   }
 </style>

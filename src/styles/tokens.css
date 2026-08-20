@@ -1,92 +1,124 @@
 /**
- * Design tokens.
+ * Design tokens for The San Francisco Compact.
  *
- * Every colour and face used anywhere on the site resolves through a SEMANTIC
- * token below. Nothing outside this file names a raw hex value or a font
- * family, so switching brand systems is an edit to this one file plus the
- * @fontsource imports in Base.astro.
+ * One brand system only: the original palette and faces from the brand guide,
+ * which is also what the course slides use. Nothing outside this file names a
+ * raw hex value or a font family.
  *
- * Two systems are defined. "Fog and Bay" is live. The original brand guide
- * palette sits beside it, commented, so the swap is a copy and paste.
+ * Accent discipline: one accent per section. A section opts into its accent by
+ * carrying .accent-red or .accent-green, which rebinds --accent locally. Never
+ * set both in one section.
  */
 
 :root {
-  /* ---- raw palette: Fog and Bay (live) ---- */
-  --c-ink: #14181c;
-  --c-fog: #f4f5f3;
-  --c-white: #ffffff;
-  --c-red: #c0362c;
-  --c-red-dark: #9e2b22;
-  --c-teal: #1f5c63;
-  --c-mist: #d8dedd;
-  --c-stone: #6b7573;
-
-  /* ---- raw palette: original brand guide (swap target) ----
-  --c-ink:       #241A14;  Deep Bark
-  --c-body-ink:  #3E2B22;  Bark Brown
-  --c-fog:       #F5F2ED;  Fog
-  --c-white:     #FFFFFF;
-  --c-red:       #BD362D;  Bridge Red
-  --c-red-dark:  #9D2A22;
-  --c-teal:      #2F5D3F;  Presidio Green
-  --c-mist:      #E4DDD2;  Sand
-  --c-stone:     #8C8378;  Stone
-  ---------------------------------------------------------- */
+  /* ---- raw palette (brand guide) ---- */
+  --c-bark: #3e2b22; /* Bark Brown, body text and primary UI */
+  --c-deep-bark: #241a14; /* Deep Bark, header, footer, dark sections */
+  --c-fog: #f5f2ed; /* Fog, default page background */
+  --c-white: #ffffff; /* White, cards and panels */
+  --c-red: #bd362d; /* Bridge Red, one call to action per view */
+  --c-green: #2f5d3f; /* Presidio Green, section marks and the vine */
+  --c-sand: #e4ddd2; /* Sand, borders, dividers, table fills */
+  --c-stone: #8c8378; /* Stone, captions and metadata only */
+  --c-bay: #1b5b78; /* Bay Blue, data visualisation ONLY */
 
   /* ---- semantic surfaces ---- */
   --surface-page: var(--c-fog);
   --surface-raised: var(--c-white);
-  --surface-inverse: var(--c-ink);
+  --surface-inverse: var(--c-deep-bark);
+  --surface-sand: var(--c-sand);
 
   /* ---- semantic ink ---- */
-  --ink-primary: var(--c-ink);
-  --ink-on-inverse: var(--c-fog);
-  --ink-muted: var(--c-stone);
-  --ink-muted-on-inverse: #9aa4a2;
-  --ink-faint-on-inverse: #8b9492;
+  --ink-primary: var(--c-bark);
+  --ink-strong: var(--c-deep-bark);
+  --ink-muted: var(--c-stone); /* 3.34 on Fog: 18px and above only */
+  --ink-on-inverse: var(--c-fog); /* Fog on Deep Bark, 15.25 */
+  --ink-muted-on-inverse: var(--c-fog);
+  --ink-faint-on-inverse: var(--c-sand);
 
-  /* ---- accents. One per section, never two competing. ---- */
+  /* ---- accents ---- */
   --accent: var(--c-red);
-  --accent-hover: var(--c-red-dark);
-  --accent-on-inverse: #e28a80;
-  --accent-secondary: var(--c-teal);
+  /* Hover never invents a tint: it steps to a palette member. */
+  --accent-hover: var(--c-deep-bark);
+  --accent-on-inverse: var(--c-sand);
+  --accent-red: var(--c-red);
+  --accent-green: var(--c-green);
 
   /* ---- lines ---- */
-  --line: var(--c-mist);
-  --line-on-inverse: rgba(244, 245, 243, 0.12);
+  --line: var(--c-sand);
+  --line-strong: var(--c-stone);
+  --line-on-inverse: rgba(228, 221, 210, 0.16);
+  --line-on-sand: var(--c-stone);
 
-  /* ---- type ---- */
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  /* ---- type faces ---- */
+  --font-display:
+    "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
   --font-body:
-    "Public Sans Variable", "Public Sans", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  /* Original brand guide faces:
-     --font-display: 'Fraunces', Georgia, serif;   600 weight, optical sizing auto
-     --font-body:    'Inter', system-ui, sans-serif;                            */
+    "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* The display face is set in italic in Fog and Bay. Fraunces would be
-     upright, so the slant rides on a token too. */
-  --display-style: italic;
-  --display-weight: 400;
+  --display-weight: 600;
+  --display-tracking: -0.01em; /* tracking -1% */
+  --display-leading: 1.25;
 
-  /* ---- scale ---- */
-  --t-10: 10px;
-  --t-11: 11px;
+  /* ---- type scale ---- */
+  --t-11: 11px; /* eyebrow only */
   --t-12: 12px;
   --t-13: 13px;
   --t-14: 14px;
   --t-15: 15px;
-  --t-17: 17px;
+  --t-16: 16px; /* body floor */
+  --t-18: 18px; /* Stone captions floor */
   --t-20: 20px;
   --t-24: 24px;
-  --t-30: 30px;
-  --t-display-sm: clamp(24px, 3vw, 32px);
-  --t-display-md: clamp(28px, 3.6vw, 40px);
-  --t-display-lg: clamp(38px, 6vw, 72px);
+  --t-28: 28px;
+
+  --t-display-xs: clamp(20px, 2.2vw, 24px);
+  --t-display-sm: clamp(24px, 3vw, 30px);
+  --t-display-md: clamp(28px, 3.4vw, 38px);
+  --t-display-lg: clamp(34px, 5vw, 60px);
+  --t-display-xl: clamp(44px, 7vw, 84px);
+
+  --t-stat: clamp(38px, 4.6vw, 58px);
+  --t-stat-lg: clamp(48px, 6.4vw, 76px);
+
+  --eyebrow-tracking: 0.16em;
+  --body-leading: 1.6;
+  --measure: 70ch; /* max 70 characters per line */
+  --measure-tight: 62ch;
 
   /* ---- space ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 44px;
+  --space-8: 60px;
+  --space-9: 84px;
+
+  /* ---- layout ---- */
   --gutter: clamp(20px, 5vw, 64px);
-  --section-y: clamp(60px, 8vw, 88px);
+  --section-y: clamp(60px, 7.5vw, 92px);
+  --content-max: 1200px;
+  --content-narrow: 860px;
   --radius: 6px;
-  --nav-height: 68px;
+  --radius-sm: 4px;
+  --nav-height: 66px;
+}
+
+/* Sections declare exactly one accent. These rebind --accent for everything
+   inside, so utilities never need to know which page they are on. */
+.accent-red {
+  --accent: var(--c-red);
+  --accent-hover: var(--c-deep-bark);
+  --accent-on-inverse: var(--c-sand);
+}
+
+.accent-green {
+  --accent: var(--c-green);
+  --accent-hover: var(--c-deep-bark);
+  --accent-on-inverse: var(--c-sand);
 }
